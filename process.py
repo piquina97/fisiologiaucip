@@ -101,7 +101,7 @@ MANUAL = {
     '2MxKiMQWYJY': ['Lucía Margarita Guzmán Soto'], 'imN1vTXLLFQ': ['Lina María Nieto'],
     'zEPmlbnPiZY': ['Natalia Chacón Hernández'], 'CeFDeHp_qBA': ['Lucía Margarita Guzmán Soto'],
 }
-MANUAL_UNI = {'qMIHIC48JPs': 'Universidad Nacional de Colombia', 'DXHrsdRtGoI': 'Universidad Nacional de Colombia', 'rTKFvXEPV0U': 'Universidad del Rosario', '7Xb2nBT1yNE': 'Universidad del Rosario', '3wrQVYz_Jp0': 'Universidad ICESI', '9h5qod66-cQ': 'Universidad ICESI', 'FW_CezQERVY': 'Universidad ICESI', 'noKcYFia0dQ': 'Universidad ICESI', '5BP91T_X4O4': 'Universidad CES', '_CD5iH7n3iE': 'Universidad del Rosario', 'uyBRBaWfFXg': 'Universidad del Rosario',
+MANUAL_UNI = {'57sSiPIKezw': 'Universidad Nacional de Colombia', 'hyiGKarVZRc': 'Universidad Nacional de Colombia', '5aKzkf--p1o': 'Universidad del Rosario', 'qMIHIC48JPs': 'Universidad Nacional de Colombia', 'DXHrsdRtGoI': 'Universidad Nacional de Colombia', 'rTKFvXEPV0U': 'Universidad del Rosario', '7Xb2nBT1yNE': 'Universidad del Rosario', '3wrQVYz_Jp0': 'Universidad ICESI', '9h5qod66-cQ': 'Universidad ICESI', 'FW_CezQERVY': 'Universidad ICESI', 'noKcYFia0dQ': 'Universidad ICESI', '5BP91T_X4O4': 'Universidad CES', '_CD5iH7n3iE': 'Universidad del Rosario', 'uyBRBaWfFXg': 'Universidad del Rosario',
               'sgeyPe33QQM': ''}
 
 # canonical names

@@ -77,7 +77,8 @@
   "t": "Automatización del soporte ventilatorio",
   "c": "Camilo de 6 años (20 kg), previamente sano, con cuadro de neumonía viral grave que progresa a insuficiencia respiratoria hipoxémica, por lo cual requiere ingreso a la UCIP e inicio de ventilación mecánica invasiva. Se inicia modo ASV con un volumen minuto objetivo del 100%, PEEP de 10 cmH₂O y FiO₂ de 0,6. En las primeras horas, el ventilador selecciona una frecuencia respiratoria de 28 rpm y un volumen tidal cercano a 6 mL/kg, con presión inspiratoria de 24 cmH₂O. La gasometría muestra pH de 7,32, PaCO₂ de 50 mmHg y PaO₂ de 68 mmHg.\n\nPosteriormente, se decide activar INTELLIVENT-ASV, configurando objetivos de saturación de oxígeno entre 92–96% y EtCO₂ entre 35–45 mmHg. Con esto, el ventilador ajusta la FiO₂ a 0,4 y reduce la PEEP a 8 cmH₂O, manteniendo una SpO₂ de 93% y EtCO₂ de 46 mmHg. Sin embargo, el paciente presenta incremento del trabajo respiratorio, con frecuencia respiratoria de 36 rpm y retracciones subcostales.\n\nEn este contexto, se decide transición a modo NAVA con un nivel inicial de 1,2 cmH₂O/µV, PEEP de 6 cmH₂O y FiO₂ de 0,35. Inicialmente presenta buena sincronía, con señal Edi entre 12 y 15 µV, volumen tidal cercano a 5 mL/kg y adecuado confort. No obstante, tras varias horas, se evidencia aumento progresivo del Edi hasta 28–35 µV, acompañado de taquipnea de 40 rpm, disminución del volumen tidal a 3–4 mL/kg y leve caída de la saturación a 91%.",
   "fig": false,
-  "m": "Pulmonar"
+  "m": "Pulmonar",
+  "sinvideo": true
  },
  {
   "date": "2026-04-29",

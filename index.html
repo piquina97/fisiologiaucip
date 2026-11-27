@@ -9,6 +9,8 @@
 <meta property="og:title" content="Curso de Fisiología en UCIP">
 <meta property="og:description" content="Fisiología aplicada al paciente crítico pediátrico. Sesiones, talleres, calendario y simuladores.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://fisiologiaucip.pages.dev/banner.jpg">
+<meta property="og:url" content="https://fisiologiaucip.pages.dev/">
 <title>Curso de Fisiología en UCIP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -974,7 +976,7 @@ const caseBox=(c)=>`<details><summary>Caso original del taller</summary><p class
 const tlist=()=>S.filter(s=>isCurso(s)&&(s.tl||s.cs)).concat(TX).filter(s=>!$('tmod').value||s.m===$('tmod').value).sort((a,b)=>b.date.localeCompare(a.date));
 function tcard(s,open){
   const tv=s.v[1]||s.v[0];
-  const vids=s.v.length?`<div class="vids" style="margin-top:10px"><a class="vbtn" href="https://www.youtube.com/watch?v=${tv[0]}" target="_blank" rel="noopener"><strong>Ver la discusión</strong><span>${tv[1]}</span></a><a class="vbtn" href="https://www.youtube.com/watch?v=${s.v[0][0]}" target="_blank" rel="noopener"><strong>Repasar la clase</strong><span>${s.v[0][1]}</span></a></div>`:`<p class="note">${s.date>=iso(new Date(Date.now()-30*864e5))?'La grabación todavía no está en el canal.':'Esta sesión no tiene grabación en el canal.'}</p>`;
+  const vids=s.v.length?`<div class="vids" style="margin-top:10px"><a class="vbtn" href="https://www.youtube.com/watch?v=${tv[0]}" target="_blank" rel="noopener"><strong>Ver la discusión</strong><span>${tv[1]}</span></a><a class="vbtn" href="https://www.youtube.com/watch?v=${s.v[0][0]}" target="_blank" rel="noopener"><strong>Repasar la clase</strong><span>${s.v[0][1]}</span></a></div>`:`<p class="note">${s.cs&&s.cs.sinvideo?'La grabación de esta sesión se perdió; queda el caso para estudiarlo.':s.date>=iso(new Date(Date.now()-30*864e5))?'La grabación todavía no está en el canal.':'Esta sesión no tiene grabación en el canal.'}</p>`;
   return `<article class="card"><div class="meta"><span class="tag">${esc(s.m)}</span><span>${fdate(s.date)}</span></div><h3>${esc(s.t)}</h3>
   ${s.cs?caseBox(s.cs,open):''}
   ${s.tl&&!s.cs?`<details><summary>Ver preguntas</summary><p class="txt">${esc(s.tl)}</p></details>`:''}
@@ -1261,18 +1263,21 @@ function coord(){
   const pend=Object.values(PROG).flat().filter(r=>r.date<today&&!recorded(r.date));
   const noUni=C.filter(s=>!s.u&&s.r==='Fellow');
   const noAf=Object.keys(INV.personas).filter(k=>!invAf(k));
-  const y=new Date().getFullYear();const noLect=C.filter(s=>s.y===y&&!lectOf(s).length);
-  const orphan=TX.filter(t=>t.date<today);
+  const y=Math.max(2027,new Date().getFullYear());const noLect=C.filter(s=>s.y>=2027&&!lectOf(s).length);
+  const orphan=TX.filter(t=>t.date<today&&!(t.cs&&t.cs.sinvideo));
   const li=(L,f)=>L.length?`<ul>${L.map(f).join('')}</ul>`:'<p class="note">Nada pendiente.</p>';
   $('coBox').innerHTML=`<div class="card co">
    <h3 class="sh" style="margin-top:0">Mensajes para el chat</h3>
    <p style="display:flex;gap:8px;flex-wrap:wrap">${n?`<button type="button" class="btn" data-remnext="1">Recordatorio: ${esc(fdate(n.date))}</button>`:''}${last?`<button type="button" class="btn alt" data-corec="${esc(last.v[0][0])}">Grabación: ${esc(last.t.slice(0,40))}${last.t.length>40?'…':''}</button>`:''}</p>
+   <h3 class="sh">Para subir los videos a YouTube</h3>
+   <p class="note" style="margin-top:0">Escoja la sesión y copie el título y la descripción de cada parte. La de la clase trae un espacio para escribir de qué trató; la del taller usa el caso original si ya está cargado.</p>
+   <p style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="ytSel" style="width:auto;max-width:100%;padding:6px 8px">${ytOpts()}</select><button type="button" class="btn" data-yt="1">Clase (1 de 2)</button><button type="button" class="btn alt" data-yt="2">Taller (2 de 2)</button></p>
    <h3 class="sh">Grabaciones por publicar (${pend.length})</h3>${li(pend,r=>`<li>${fdate(r.date)} · ${esc(r.t)} · ${esc(r.n)}</li>`)}
    <h3 class="sh">Casos del taller sin video asociado (${orphan.length})</h3>${li(orphan,r=>`<li>${fdate(r.date)} · ${esc(r.t)}</li>`)}
    <h3 class="sh">Sesiones de fellows sin universidad (${noUni.length})</h3>${li(noUni,s=>`<li><a href="#${sid(s)}">${fdate(s.date)} · ${esc(s.t)}</a> · ${esc(s.n.join(', '))}</li>`)}
    <h3 class="sh">Invitados sin afiliación (${noAf.length})</h3>${li(noAf,k=>`<li>${esc(k)}</li>`)}
-   <h3 class="sh">Sesiones de ${y} sin lectura clave (${noLect.length})</h3>${li(noLect,s=>`<li><a href="#${sid(s)}">${fdate(s.date)} · ${esc(s.t)}</a></li>`)}
-   <p class="note">Las lecturas clave, los casos y las afiliaciones se envían en la actualización mensual de la página: basta con la sesión (fecha o enlace del video) y la referencia.</p></div>`;
+   <h3 class="sh">Sesiones sin lectura clave (${noLect.length})</h3>${y>new Date().getFullYear()?'<p class="note" style="margin-top:0">La lectura clave empieza en 2027.</p>':''}${noLect.length?'':''}${li(noLect,s=>`<li><a href="#${sid(s)}">${fdate(s.date)} · ${esc(s.t)}</a></li>`)}
+   <p class="note">Las lecturas clave, los casos, las invitaciones y las correcciones se mandan al Gmail de Pablo con asunto «Fisiología web: …» y entran en la actualización de los miércoles en la noche. Basta con la sesión (fecha o enlace del video) y el dato.</p></div>`;
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-share]');if(b){const s=S.find(x=>x.v.length&&x.v[0][0]===b.dataset.share);if(s)openMsg(shareMsg(s),'Mensaje con los videos y el enlace a la ficha de esta sesión.');return}
@@ -1347,6 +1352,22 @@ function modGrid(){aboutSetup();
   $('modGrid').addEventListener('click',e=>{const b=e.target.closest('[data-mod]');if(!b)return;LISTS.b.setMod(b.dataset.mod);const t=$('b-lista');t&&t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.ftog');if(!b)return;const c=b.closest('section');const open=!c.classList.contains('fopen');c.classList.toggle('fopen',open);b.setAttribute('aria-expanded',String(open));b.textContent=open?'Ocultar filtros':'Filtrar'});
+
+/* ---------- textos para YouTube ---------- */
+const SITE_URL='https://fisiologiaucip.pages.dev';
+function ytList(){const t=iso(new Date());const cur=Object.values(PROG).flat().map(r=>({...r,k:'c'}));const reu=PROG_REU.map(r=>({...r,k:'r'}));
+  return cur.concat(reu).filter(r=>r.date<=addDays(t,7)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10)}
+function ytOpts(){const L=ytList(),t=iso(new Date());const d=L.findIndex(r=>r.date<=t);return L.map((r,i)=>`<option value="${i}"${i===(d<0?0:d)?' selected':''}>${fdate(r.date)} · ${r.k==='r'?'INTERUCIP · ':''}${esc(r.t)}</option>`).join('')}
+function ytText(r,part){
+  const u=r.u||uniOf(r.n||''),pie=`\n\nCurso de Fisiología en UCIP\nSesiones abiertas los miércoles a las 2:05 p. m., hora de Colombia.\nPágina del curso: ${SITE_URL}`;
+  if(r.k==='r'){return `TÍTULO\n${r.t}. Reunión mensual INTERUCIP Colombia (${r.date}).\n\nDESCRIPCIÓN\nINTERUCIP Colombia | Reunión mensual\n\nTema: ${r.t}\n\nEl ${r.org} presentó una nueva sesión de INTERUCIP Colombia, un espacio académico de actualización, reflexión y discusión crítica en cuidado intensivo pediátrico.\n\n[Escriba aquí, en dos o tres frases, de qué trató la reunión.]\n\nExpositor(a):\nDr(a). ${r.n}\n${r.rol||''}\n${r.u||''}${pie}`}
+  const who=`Conferencista:\nDr(a). ${r.n||'[nombre]'}\nResidente de Cuidado Intensivo Pediátrico${u?', '+u:''}`;
+  if(part===1)return `TÍTULO\n${r.t} (1 de 2). Curso Fisiología UCIP (${r.date}).\n\nDESCRIPCIÓN\nCurso de Fisiología en UCIP\nTema: ${r.t}\n\nEn esta sesión del Curso de Fisiología en UCIP se revisa [escriba aquí, en dos o tres frases, de qué trató la clase].\n\n${who}\n\nMódulo: ${r.m}${pie}`;
+  const c=caseOn(r.date);
+  return `TÍTULO\n${r.t} (2 de 2). Curso Fisiología UCIP (${r.date}).\n\nDESCRIPCIÓN\nCurso de Fisiología en UCIP | Taller clínico\nTema: ${r.t}\n\n${c?'Caso del taller\n\n'+c.c:'[Pegue aquí el caso del taller o resúmalo en dos frases, y las preguntas para la discusión.]'}\n\n${who}${pie}`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(!b)return;const r=ytList()[+$('ytSel').value];if(!r)return;
+  openMsg(ytText(r,+b.dataset.yt),'Copie el título y la descripción por separado en YouTube. Complete lo que está entre corchetes.')});
 
 function hitos(){
   const C=S.filter(isCurso);const first=[...S].sort((a,b)=>a.date.localeCompare(b.date))[0];
