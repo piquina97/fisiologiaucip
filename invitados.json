@@ -1,0 +1,181 @@
+{
+ "personas": {
+  "Andrea Betancur": "Intensivista pediatra, Hospital San Vicente Fundación, Medellín",
+  "Daniel Tibaduiza": "Intensivista pediatra, Clínica Somer, Rionegro",
+  "Franco Díaz": "Intensivista pediatra, Hospital El Carmen de Maipú, Santiago de Chile",
+  "Juan Camilo Jaramillo": "Intensivista pediatra, Hospital General de Medellín; profesor, Universidad de Antioquia",
+  "Lorena Acevedo": "Intensivista pediatra, Fundación Cardioinfantil",
+  "Luis Ricardo González": "Pediatra paliativista, Fundación HOMI",
+  "Martha Cuellar": "Neumóloga pediatra, Clínica Somer, Rionegro",
+  "Jaime Fernández Sarmiento": "Intensivista pediatra; coordinador del posgrado en Cuidado Intensivo Pediátrico, Universidad de La Sabana",
+  "Jaime Manuel Restrepo": "Nefrólogo pediatra, Fundación Valle del Lili, Cali",
+  "Juan David Roa Giraldo": "Neuropediatra intensivista; coordinador académico del posgrado, Universidad El Bosque",
+  "Otto Mauricio González Pardo": "Intensivista pediatra, jefe de la UCIP, Fundación Clínica Shaio",
+  "Carolina Bonilla": "Coordinadora de la Unidad de Quemados y Cuidado Intensivo Pediátrico, Fundación Santa Fe de Bogotá",
+  "Nelson Sánchez Pinto": "Cuidado intensivo pediátrico, Ann & Robert H. Lurie Children's Hospital of Chicago; Northwestern University",
+  "Roberto Jabornisky": "Profesor titular de Pediatría, Universidad Nacional del Nordeste, Argentina; Comité de Sepsis de la SLACIP",
+  "Álvaro Arenas Auli": "Electrofisiólogo pediatra, Fundación Cardioinfantil; profesor asociado, Universidad del Rosario",
+  "Jhann Arturo": "Inmunólogo, Universidad El Bosque",
+  "María Fernanda Vásquez": "Fisiatra, Hospital Militar Central",
+  "Analía Fernández": "Terapia intensiva pediátrica, Hospital General de Agudos Carlos G. Durand, Buenos Aires",
+  "Yolanda López": "Pediatría, Hospital Universitario Cruces y Biocruces, España; coautora de PALICC-2",
+  "María del Pilar Arias": "Cuidado intensivo pediátrico, Hospital de Niños Ricardo Gutiérrez, Buenos Aires",
+  "Cláudio Flauzino de Oliveira": "Instituto Latino-Americano de Sepsis (ILAS), São Paulo",
+  "Patricia Bastero": "Cuidado crítico pediátrico, Texas Children's Hospital; Baylor College of Medicine",
+  "Ángel Castro Dager": "Jefe de Oncohematología, Clínica Blas de Lezo; docente, Universidad de Cartagena",
+  "Jairo Alarcón": "Intensivista pediatra, Clínica Universitaria Rafael Uribe Uribe; docente, Universidad del Valle",
+  "Alberto Medina Villanueva": "Cuidado intensivo pediátrico, Hospital Universitario Central de Asturias, Oviedo",
+  "Claudia Pérez": "Cuidados paliativos pediátricos, Instituto Nacional de Cancerología",
+  "Yefry Andrés Aragón Joya": "Pediatra y bioeticista, Instituto Nacional de Cancerología y Universidad Nacional de Colombia",
+  "Juan Pablo Londoño": "Infectólogo pediatra, Clínica Reina Sofía, Bogotá",
+  "Iván Gutiérrez": "Infectólogo pediatra, Bogotá",
+  "Mónica Rincón": "Fisiatra, PhD en bioética, Fundación Cardioinfantil",
+  "Jairo Eduardo Rivera Baquero": "Jefe de Trasplante Hepático Pediátrico, Fundación Cardioinfantil",
+  "Sonia Restrepo": "Neumóloga pediatra, medicina del sueño, Fundación HOMI",
+  "Andrés Naranjo": "Neurólogo pediatra, Fundación HOMI",
+  "Adriana Urbina": "Fisiología y hemoterapia, Banco Nacional de Sangre, Cruz Roja Colombiana",
+  "Agustín Contreras": "Oncohematólogo pediatra, Fundación Cardioinfantil",
+  "Santiago Minotta Negret": "Intensivista pediatra; coordinador del diplomado de POCUS pediátrico y neonatal",
+  "Pablo Cruces": "Intensivista pediatra, Hospital El Carmen de Maipú; profesor titular, Universidad Andrés Bello, Santiago de Chile",
+  "Andrea Pardo": "Jefe de Cuidado Crítico Neurológico, Ann & Robert H. Lurie Children's Hospital of Chicago",
+  "Daniel Botero Rosas": "Profesor, Facultad de Medicina, Universidad de La Sabana",
+  "William Cruz Mussusí": "Coordinador operativo de trasplantes, FUNDONAR",
+  "Luis Fernando Carvajal Kalil": "Cardiólogo pediatra, Clínica CardioVID, Medellín, y Somer Incare, Rionegro",
+  "Claudia Sánchez Franco": {
+   "af": "gerente de asuntos médicos, Abbott Nutrición Colombia",
+   "hist": [
+    {
+     "hasta": "2022-12-31",
+     "af": "Gastroenteróloga pediatra, Fundación Cardioinfantil"
+    }
+   ]
+  }
+ },
+ "sesiones": {
+  "0GFtUX7bGic": [
+   "Claudia Sánchez Franco"
+  ],
+  "DA18Dg6tHE4": [
+   "Nelson Sánchez Pinto"
+  ],
+  "0zJZm6JNKwQ": [
+   "Juan David Roa Giraldo"
+  ],
+  "D4Do6F8cNV0": [
+   "Nelson Sánchez Pinto"
+  ],
+  "NltIr3FghYY": [
+   "Roberto Jabornisky"
+  ],
+  "NZRoGdMsWzs": [
+   "Álvaro Arenas Auli"
+  ],
+  "sIRdeZCxoPo": [
+   "Jhann Arturo",
+   "María Fernanda Vásquez"
+  ],
+  "TgP54_Hook0": [
+   "Analía Fernández"
+  ],
+  "393eWbJiHNk": [
+   "Yolanda López"
+  ],
+  "PoqXpt2qbhw": [
+   "Juan David Roa Giraldo"
+  ],
+  "K5bqZeBGDu4": [
+   "Juan David Roa Giraldo"
+  ],
+  "X88zGtbWqn8": [
+   "Juan David Roa Giraldo"
+  ],
+  "xsTuipO_9MA": [
+   "Juan David Roa Giraldo"
+  ],
+  "vQKxOdE795A": [
+   "Juan David Roa Giraldo"
+  ],
+  "tYf8YQ9OtGA": [
+   "Juan David Roa Giraldo"
+  ],
+  "UvfHxnLFa5w": [
+   "Juan David Roa Giraldo"
+  ],
+  "DQaKf3pzFwg": [
+   "María del Pilar Arias"
+  ],
+  "aLKWVpojrIk": [
+   "Cláudio Flauzino de Oliveira"
+  ],
+  "-jxfuBt3AAQ": [
+   "Patricia Bastero"
+  ],
+  "U2w1GSS7D3o": [
+   "Ángel Castro Dager"
+  ],
+  "5e-8mdUUaMk": [
+   "Ángel Castro Dager"
+  ],
+  "QkWcP-_aR_k": [
+   "Ángel Castro Dager"
+  ],
+  "idNpjHFnKkI": [
+   "Jairo Alarcón"
+  ],
+  "BIydLOY4hPw": [
+   "Alberto Medina Villanueva"
+  ],
+  "202DBbhMK2s": [
+   "Claudia Pérez",
+   "Yefry Andrés Aragón Joya"
+  ],
+  "i1BogPoVocA": [
+   "Juan Pablo Londoño",
+   "Iván Gutiérrez"
+  ],
+  "8pnHP7JKQuw": [
+   "Mónica Rincón"
+  ],
+  "-6BMekr0fYk": [
+   "Jairo Eduardo Rivera Baquero"
+  ],
+  "d6oAACpkJsY": [
+   "Sonia Restrepo",
+   "Andrés Naranjo"
+  ],
+  "iph32O0FqTk": [
+   "Adriana Urbina",
+   "Agustín Contreras"
+  ],
+  "JDu904wpCOg": [
+   "Roberto Jabornisky"
+  ],
+  "PFxcpmtBGzM": [
+   "Santiago Minotta Negret"
+  ],
+  "heVc_M_b6AQ": [
+   "Pablo Cruces"
+  ],
+  "rP-sI_yVA1c": [
+   "Andrea Pardo"
+  ],
+  "xrDQUhB6rcA": [
+   "Santiago Minotta Negret"
+  ],
+  "cdspCKPfsNc": [
+   "Daniel Botero Rosas"
+  ],
+  "j8479rHcpdA": [
+   "William Cruz Mussusí"
+  ],
+  "vPe_OMbD490": [
+   "Franco Díaz"
+  ],
+  "OtkHh2Jrx5E": [
+   "Carolina Bonilla"
+  ]
+ },
+ "fellows": [
+  "Lina Bugallo"
+ ]
+}
