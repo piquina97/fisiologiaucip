@@ -5,16 +5,17 @@ Coordinación: Pablo Vásquez Hoyos.
 
 ## Estructura
 
-- `sitio/` es lo que se publica. Cloudflare Pages despliega esta carpeta en cada push a `main`.
-  - `index.html`: la página completa (diseño, simuladores y lógica).
-  - `sessions.json`: sesiones del curso y reuniones, generado desde el canal.
-  - `casos.json`: casos originales de los talleres, sin datos de pacientes.
-  - `invitados.json`: afiliación de invitados y docentes (con historial por fecha).
-  - `lecturas.json`: lectura clave por sesión. Clave: id del video o fecha (AAAA-MM-DD). Valor: lista de `{ref, url, por}`.
-  - `gases.json`: gases reales anonimizados para el lector de gases.
-  - `analitica.json`: resumen de la analítica exportada de YouTube Studio.
-  - `banner.jpg`, `logo.png`, `logo64.png`.
-- `herramientas/`: `extract.js` (se pega en el navegador sobre la pestaña Videos del canal) y `process.py` (convierte la descarga en `sessions.json`).
+Todo está en la raíz del repositorio. Cloudflare Pages publica la raíz en cada push a `main`.
+
+- `index.html`: la página completa (diseño, simuladores y lógica).
+- `sessions.json`: sesiones del curso y reuniones, generado desde el canal.
+- `casos.json`: casos originales de los talleres, sin datos de pacientes.
+- `invitados.json`: afiliación de invitados y docentes (con historial por fecha).
+- `lecturas.json`: lectura clave por sesión. Clave: id del video o fecha (AAAA-MM-DD). Valor: lista de `{ref, url, por}`.
+- `gases.json`: gases reales anonimizados para el lector de gases.
+- `analitica.json`: resumen de la analítica exportada de YouTube Studio.
+- `banner.jpg`, `logo.png`, `logo64.png`.
+- Herramientas: `extract.js` (se pega en el navegador sobre la pestaña Videos del canal) y `process.py` (convierte la descarga en `sessions.json`).
 
 ## Datos que se editan a mano dentro de `index.html`
 
@@ -25,7 +26,7 @@ Coordinación: Pablo Vásquez Hoyos.
 
 ## Flujo semanal
 
-1. Traer los videos nuevos del canal (extract.js + process.py) y actualizar `sitio/sessions.json`.
+1. Traer los videos nuevos del canal (extract.js + process.py) y actualizar `sessions.json`.
 2. Leer en el Gmail de Pablo los mensajes con asunto que empiece por "Fisiología web:" y aplicar lo verificable:
    casos del taller (a `casos.json`), lecturas clave (a `lecturas.json`), invitaciones de reuniones (a `PROG_REU`),
    cambios de programación (a `PROG`), correcciones de nombres o afiliaciones (a `invitados.json` o al diccionario CANON de `process.py`).
