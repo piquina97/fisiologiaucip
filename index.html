@@ -389,8 +389,9 @@ header.mon nav.tabs a[aria-current="page"]{color:#fff;border-bottom-color:var(--
 .nx-act .btn:first-child{flex:1 1 auto}
 .nx-act #nbBtn{flex:1 1 auto}
 .nx-act .ibtn{flex:none;width:56px;padding:13px 0}
+.nx-case{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:15.5px}.nx-case>summary{font-weight:600}.nx-case .txt{white-space:pre-line;line-height:1.55;margin:10px 0 0}
 .btn.alt{border:1.5px solid var(--accent)}
-@media (min-width:861px){.nx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 32px;align-items:center}.nx-top{grid-column:1}.nx-who{grid-column:2;grid-row:1;border:0;margin:0;padding:0}.nx-act{grid-column:1/-1;max-width:560px}.nb-more{grid-column:1/-1}}
+@media (min-width:861px){.nx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 32px;align-items:center}.nx-top{grid-column:1}.nx-who{grid-column:2;grid-row:1;border:0;margin:0;padding:0}.nx-act{grid-column:1/-1;max-width:560px}.nx-case{grid-column:1/-1}.nb-more{grid-column:1/-1}}
 .segs{display:flex;gap:0;background:#e3ebef;border-radius:16px;padding:4px;margin:24px 0 8px;max-width:560px}
 .segs a{flex:1;text-align:center;border:0;background:transparent;border-radius:12px;padding:11px 0;font-size:16.5px;color:var(--muted);text-decoration:none}
 .segs a[aria-current="page"]{background:var(--surface);color:var(--accent);border:0;box-shadow:0 1px 3px rgba(15,59,76,.12);font-weight:500}
@@ -1135,8 +1136,9 @@ function liveBoxes(){
     <div><span class="mchip">${esc(n.m)}</span><div class="nx-t">${esc(n.t)}</div><div class="nx-m">${horaTxt()}, hora de Colombia${localHM(n.date,HORA_INICIO)?` <span class="loc">(${localHM(n.date,HORA_INICIO)} en su hora)</span>`:''} · Zoom</div></div></div>
    <div class="nx-who">${n.prog?`<span class="av" aria-hidden="true">${ini(n.n)}</span><div><b>${esc(n.n)}</b>${us?`<small>${esc(us)}</small>`:''}</div>`:'<div><b class="prop">Ponente por asignar</b></div>'}</div>
    <div class="nx-act">${ZOOM_URL?`<a class="btn" href="${ZOOM_URL}" target="_blank" rel="noopener">${IVID}${on?'Entrar ahora':'Entrar al Zoom'}</a>`:''}<button type="button" class="btn alt" id="nbBtn" aria-expanded="false" aria-controls="nbMore">Esta semana</button><a class="btn alt ibtn" href="${gcal(n.date,n.t)}" target="_blank" rel="noopener" aria-label="Agregar a mi calendario" title="Agregar a mi calendario">${ICAL}</a></div>
+   ${c?`<details class="nx-case"><summary>Caso del taller de esta sesión</summary><p class="txt">${esc(c.c)}</p>${c.fig?'<p class="note">El caso original incluye figuras, curvas o tablas que no se reproducen aquí.</p>':''}</details>`:''}
    <div class="nb-more" id="nbMore" hidden><div class="nb-grid">
-      <div><h4>Esta semana</h4><p class="note" style="margin:0">${n.prog?`Presenta ${esc(n.n)}${u?', '+esc(u):''}.`:'Ponente por asignar.'} Unos 40 minutos de clase y luego el taller.</p>${c?caseBox(c):'<p class="note">El caso del taller aparece aquí cuando la coordinación lo comparte.</p>'}${lectBox(Lc,false)}</div>
+      <div><h4>Esta semana</h4><p class="note" style="margin:0">${n.prog?`Presenta ${esc(n.n)}${u?', '+esc(u):''}.`:'Ponente por asignar.'} Unos 40 minutos de clase y luego el taller.</p>${c?'':'<p class="note">El caso del taller aparece aquí cuando la coordinación lo comparte.</p>'}${lectBox(Lc,false)}</div>
       <div><h4>Para repasar antes</h4><div class="mini">${relList(R)}</div></div>
       <div><h4>Lo que viene</h4><div class="mini">${upcoming(n,5).map(r=>`<a href="#calendario">${fdate(r.date)} · ${esc(r.t)}${r.n?` <span class="af">· ${esc(r.n)}</span>`:''}</a>`).join('')||'<p class="note">Fin de la programación de este año.</p>'}<a href="#calendario"><b>Ver todo el calendario</b></a></div></div>
     </div><p style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0"><button type="button" class="btn alt" data-remnext="1">Recordatorio para el chat</button><a class="btn alt" href="https://www.youtube.com/@CursodefisiologiaenUCIP?sub_confirmation=1" target="_blank" rel="noopener">Avisos de videos nuevos</a></p></div>
