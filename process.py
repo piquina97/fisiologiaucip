@@ -82,6 +82,7 @@ def role(d):
     return ''
 
 MANUAL = {
+    '3pKbRLgaG70': ['Cristian Ramírez Cruz'], 'aZiQh-gQK8U': ['Cristian Ramírez Cruz'],  # 2026-12-02, ponente según PROG
     'b-eVEMWAXaE': ['Lina María Nieto Cubides'],
     '7lCsjozOUK8': ['Lina María Nieto Cubides'],
     'v722kqAv2N8': ['Luis Fernando Carvajal Kalil'],  # id -> names (from descriptions read by hand)
@@ -101,7 +102,7 @@ MANUAL = {
     '2MxKiMQWYJY': ['Lucía Margarita Guzmán Soto'], 'imN1vTXLLFQ': ['Lina María Nieto'],
     'zEPmlbnPiZY': ['Natalia Chacón Hernández'], 'CeFDeHp_qBA': ['Lucía Margarita Guzmán Soto'],
 }
-MANUAL_UNI = {'57sSiPIKezw': 'Universidad Nacional de Colombia', 'hyiGKarVZRc': 'Universidad Nacional de Colombia', '5aKzkf--p1o': 'Universidad del Rosario', 'qMIHIC48JPs': 'Universidad Nacional de Colombia', 'DXHrsdRtGoI': 'Universidad Nacional de Colombia', 'rTKFvXEPV0U': 'Universidad del Rosario', '7Xb2nBT1yNE': 'Universidad del Rosario', '3wrQVYz_Jp0': 'Universidad ICESI', '9h5qod66-cQ': 'Universidad ICESI', 'FW_CezQERVY': 'Universidad ICESI', 'noKcYFia0dQ': 'Universidad ICESI', '5BP91T_X4O4': 'Universidad CES', '_CD5iH7n3iE': 'Universidad del Rosario', 'uyBRBaWfFXg': 'Universidad del Rosario',
+MANUAL_UNI = {'3pKbRLgaG70': 'Universidad de La Sabana', 'aZiQh-gQK8U': 'Universidad de La Sabana', '57sSiPIKezw': 'Universidad Nacional de Colombia', 'hyiGKarVZRc': 'Universidad Nacional de Colombia', '5aKzkf--p1o': 'Universidad del Rosario', 'qMIHIC48JPs': 'Universidad Nacional de Colombia', 'DXHrsdRtGoI': 'Universidad Nacional de Colombia', 'rTKFvXEPV0U': 'Universidad del Rosario', '7Xb2nBT1yNE': 'Universidad del Rosario', '3wrQVYz_Jp0': 'Universidad ICESI', '9h5qod66-cQ': 'Universidad ICESI', 'FW_CezQERVY': 'Universidad ICESI', 'noKcYFia0dQ': 'Universidad ICESI', '5BP91T_X4O4': 'Universidad CES', '_CD5iH7n3iE': 'Universidad del Rosario', 'uyBRBaWfFXg': 'Universidad del Rosario',
               'sgeyPe33QQM': ''}
 
 # canonical names
@@ -160,6 +161,7 @@ def canon(n):
     return CANON.get(k, n)
 
 # per-video
+rawpd = {v['id']: v.get('pd', '') for v in raw}
 vids = []
 for v in raw:
     d = v['d']
@@ -205,7 +207,7 @@ def module(v):
     rules = [('Pulmonar', r'ventila|sdra|pards|pulmon|oxigen|vafo|alto flujo|asma|bronquiol|mecanica|peep'),
              ('Cardiovascular', r'choque|shock|sepsis|cardi|hemodin|vasopres|inotrop|perfusion|ecmo|arritm|vexus'),
              ('Renal', r'renal|rinon|dialisis'), ('Neurocrítico', r'neuro|cerebr|epilep|encefal|delirio|sedo'),
-             ('Gastrointestinal y nutrición', r'hepat|intestin|nutric|pancrea|digest|abdominal'),
+             ('Gastrointestinal y nutrición', r'hepat|intestin|nutric|pancrea|digest|abdominal|microbio'),
              ('Endocrino', r'cetoacid|tiroid|adrenal|endocr|glucem'), ('Hematología', r'coagul|hemat|trombo|transfus|plaquet'),
              ('Oncología', r'onco|cancer|lisis tumoral|hlh|hemofago'), ('Ultrasonido', r'ultras|ecograf|pocus'),
              ('Respuesta inmune', r'inmun|anafilax')]
@@ -224,7 +226,7 @@ def part(t):
 def clean_title(t):
     t = re.sub(r'\(?\s*(?:parte\s*)?\d\s*(?:de|/)\s*\d\s*\)?', '', t, flags=re.I)
     t = re.sub(r'parte\s*\d', '', t, flags=re.I)
-    t = re.sub(r'(Curso\s+(de\s+)?Fisiolog[ií]a\s+(de\s+la\s+)?UCIP\.?|Reuni[oó]n\s+mensual\s+INTERUCIP|INTERUCIP|Inter\s*UCIPs?\s*(Antioquia|Medell[ií]n|Grupo Antioque[ñn]o)?|Reuni[oó]n\s+InterUCIPs?\s*(Antioquia|Medell[ií]n)?|InterUcips Grupo Antioque[ñn]o|Curso fisiolog[ií]a UCIP)', '', t, flags=re.I)
+    t = re.sub(r'(Curso\s+(de\s+)?Fisiolog[ií]a\s+(de\s+la\s+)?UCIP\.?|Reuni[oó]n\s+mensual\s+INTERUCIP(?:\s+Colombia)?|INTERUCIP|Inter\s*UCIPs?\s*(Antioquia|Medell[ií]n|Grupo Antioque[ñn]o)?|Reuni[oó]n\s+InterUCIPs?\s*(Antioquia|Medell[ií]n)?|InterUcips Grupo Antioque[ñn]o|Curso fisiolog[ií]a UCIP)', '', t, flags=re.I)
     t = re.sub(r'[\(\[]?\s*\d{1,4}[\s\-\./]\d{1,2}[\s\-\./]\d{1,4}\s*[\)\]]?', '', t)
     t = re.sub(r'\(\s*\)|\[\s*\]', '', t)
     t = re.sub(r'\s*[\.,:;\-–]+\s*$', '', t.strip())
@@ -265,7 +267,7 @@ for v in sorted(vids, key=lambda x: (x['date'], x['p'])):
             if w['id'] not in used and abs((dd(w['date']) - dd(v['date'])).days) <= 15 and w['of'] > 1:
                 grp.append(w)
                 used.add(w['id'])
-    grp.sort(key=lambda x: x['p'])
+    grp.sort(key=lambda x: (x['p'], rawpd.get(x['id'], ''), x['id']))
     if not v['ct'] and sess:
         prev = [g for g in sess if g[0]['date'] == v['date']]
         if prev:
