@@ -862,7 +862,7 @@ const fviews=n=>n>=1000?(n/1000).toLocaleString('es-CO',{maximumFractionDigits:1
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const isCurso=s=>s.s==='curso';
 
-let CASOS=[],TX=[],LECT={};
+let CASOS=[],TX=[],LECT={},DESC={};
 const PAGE_URL=/claude/i.test(location.hostname)||!location.protocol.startsWith('http')?'https://claude.ai/artifact/8EpBgqynCfB3f6RVaTGuit':location.origin+location.pathname.replace(/index\.html$/,'');
 const sid=s=>'s-'+s.v[0][0].replace(/_/g,'-');
 const lectOf=s=>(s.v&&s.v.length&&LECT[s.v[0][0]])||(isCurso(s)&&LECT[s.date])||[];
@@ -875,7 +875,7 @@ const invAf=n=>{const v=INV.personas[n];return v==null?undefined:(typeof v==='st
 const invAfAt=(n,d)=>{const v=INV.personas[n];if(v&&typeof v==='object'&&v.hist){const x=v.hist.find(e=>d<=e.hasta);if(x)return x.af}return invAf(n)};
 const invDesde=n=>{const v=INV.personas[n];return v&&typeof v==='object'&&v.desde?v.desde:''};
 const isGuest=(n,s)=>(s.inv||[]).includes(n)||(invAf(n)!==undefined&&s.date>=invDesde(n));
-Promise.all([fetch('sessions.json').then(r=>r.json()),fetch('casos.json').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('invitados.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('lecturas.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([data,casos,inv,lect])=>{if(inv)INV=inv;LECT=lect||{};CASOS=casos||[];
+Promise.all([fetch('sessions.json').then(r=>r.json()),fetch('casos.json').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('invitados.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('lecturas.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('descripciones.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([data,casos,inv,lect,desc])=>{DESC=desc||{};if(inv)INV=inv;LECT=lect||{};CASOS=casos||[];
   const SYN=[[/alta frecuencia/,' vafo hfov'],[/choque/,' shock'],[/shock/,' choque'],[/sdra|dificultad respiratoria/,' pards sdrap'],[/cetoacidosis/,' cad'],[/ultrason|ecograf/,' pocus ecografia ultrasonido']];
   S=data.map(s=>{
     if(s.m==='General')s.m='Temas generales';
@@ -1041,7 +1041,7 @@ const PROG={2026:[
  ['2026-11-11','Respuesta inmune','Shock mediado por respuesta inmune: anafilaxia y choque tóxico','Gerson Rodríguez'],
  ['2026-11-18','Respuesta inmune','Terapia inmunológica en el paciente crítico','Lina María Nieto Cubides'],
  ['2026-11-25','Bioética y cuidado paliativo','Adecuación del esfuerzo terapéutico','Eliana Matorel Bello'],
- ['2026-12-02','Bioética y cuidado paliativo','Extubación paliativa','Cristian Ramírez'],
+ ['2026-12-02','Bioética y cuidado paliativo','Extubación paliativa','Cristian Ramírez Cruz'],
  ['2026-12-09','Bioética y cuidado paliativo','Malas noticias en Cuidado Intensivo Pediátrico','Nathalia Cuellar Zapata']
 ].map(([date,m,t,n])=>({date,m,t,n,prog:true}))};
 const recorded=d=>S.some(s=>isCurso(s)&&s.date===d);
@@ -1067,7 +1067,8 @@ function plan(y){
 }
 // Próximas reuniones mensuales anunciadas (fecha, hora de Bogotá, tema, expositor, programa organizador)
 const PROG_REU=[
- {date:'2026-11-26',h:'19:00',h2:'20:30',s:'interucip',t:'Microbiota y enfermedad crítica',n:'Kelly Janeth Bolaños Ortega',u:'Universidad ICESI',rol:'Fellow de Cuidado Intensivo Pediátrico',org:'Programa de Cuidado Intensivo Pediátrico de la Universidad ICESI',zoom:'https://renata.zoom.us/j/88554077542'}
+ {date:'2026-11-26',h:'19:00',h2:'20:30',s:'interucip',t:'Microbiota y enfermedad crítica',n:'Kelly Janeth Bolaños Ortega',u:'Universidad ICESI',rol:'Fellow de Cuidado Intensivo Pediátrico',org:'Programa de Cuidado Intensivo Pediátrico de la Universidad ICESI',zoom:'https://renata.zoom.us/j/88554077542'},
+ {date:'2026-12-15',h:'19:00',h2:'20:30',s:'interucip',t:'Cuando el dengue no cede: cómo desenmascarar la HLH antes del fallo multiorgánico',n:'Andrés Felipe Núñez Arboleda',u:'Universidad El Bosque',rol:'Residente de Cuidado Intensivo Pediátrico',org:'Programa de Cuidado Intensivo Pediátrico de la Universidad El Bosque',zoom:'https://renata.zoom.us/j/88554077542'}
 ];
 const nextReu=()=>{const t=iso(new Date());return PROG_REU.filter(r=>r.date>=t&&!S.some(s=>!isCurso(s)&&s.date===r.date)).sort((a,b)=>a.date.localeCompare(b.date))[0]||null};
 const hTxt=hm=>{const [H,M]=hm.split(':').map(Number);return `${H>12?H-12:H}:${String(M).padStart(2,'0')} ${H>=12?'p. m.':'a. m.'}`};
@@ -1107,7 +1108,8 @@ function liveNow(n){
   const [H,M]=HORA_INICIO.split(':').map(Number),[H2,M2]=HORA_FIN.split(':').map(Number);
   return d===n.date&&m>=H*60+M-15&&m<=H2*60+M2;
 }
-function uniOf(name){const s=[...S].reverse().find(x=>x.u&&x.n.some(n=>nameMatch(n,name)));return s?s.u:''}
+const UNI_EXTRA=[['Cristian Ramírez Cruz','Universidad de La Sabana']];
+function uniOf(name){const s=[...S].reverse().find(x=>x.u&&x.n.some(n=>nameMatch(n,name)));if(s)return s.u;const e=UNI_EXTRA.find(x=>nameMatch(x[0],name));return e?e[1]:''}
 const NSTOP=new Set(['de','del','la','las','los','y']);
 const ntok=n=>norm(n).replace(/[^a-z ]/g,' ').split(/\s+/).filter(w=>w&&!NSTOP.has(w));
 function nameMatch(a,b){const A=ntok(a),B=ntok(b);if(!A.length||!B.length)return false;const [x,y]=A.length<=B.length?[A,B]:[B,A];return x.length>=2&&x.every(w=>y.includes(w))}
@@ -1272,14 +1274,14 @@ function coord(){
    <h3 class="sh" style="margin-top:0">Mensajes para el chat</h3>
    <p style="display:flex;gap:8px;flex-wrap:wrap">${n?`<button type="button" class="btn" data-remnext="1">Recordatorio: ${esc(fdate(n.date))}</button>`:''}${last?`<button type="button" class="btn alt" data-corec="${esc(last.v[0][0])}">Grabación: ${esc(last.t.slice(0,40))}${last.t.length>40?'…':''}</button>`:''}</p>
    <h3 class="sh">Para subir los videos a YouTube</h3>
-   <p class="note" style="margin-top:0">Escoja la sesión y copie el título y la descripción de cada parte. La de la clase trae un espacio para escribir de qué trató; la del taller usa el caso original si ya está cargado.</p>
+   <p class="note" style="margin-top:0">Escoja la sesión y copie el título y la descripción de cada parte. Salen completos: la descripción la deja escrita la revisión del sábado a partir del correo de retroalimentación y del caso.</p>
    <p style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="ytSel" style="width:auto;max-width:100%;padding:6px 8px">${ytOpts()}</select><button type="button" class="btn" data-yt="1">Clase (1 de 2)</button><button type="button" class="btn alt" data-yt="2">Taller (2 de 2)</button></p>
    <h3 class="sh">Grabaciones por publicar (${pend.length})</h3>${li(pend,r=>`<li>${fdate(r.date)} · ${esc(r.t)} · ${esc(r.n)}</li>`)}
    <h3 class="sh">Casos del taller sin video asociado (${orphan.length})</h3>${li(orphan,r=>`<li>${fdate(r.date)} · ${esc(r.t)}</li>`)}
    <h3 class="sh">Sesiones de fellows sin universidad (${noUni.length})</h3>${li(noUni,s=>`<li><a href="#${sid(s)}">${fdate(s.date)} · ${esc(s.t)}</a> · ${esc(s.n.join(', '))}</li>`)}
    <h3 class="sh">Invitados sin afiliación (${noAf.length})</h3>${li(noAf,k=>`<li>${esc(k)}</li>`)}
    <h3 class="sh">Sesiones sin lectura clave (${noLect.length})</h3>${y>new Date().getFullYear()?'<p class="note" style="margin-top:0">La lectura clave empieza en 2027.</p>':''}${noLect.length?'':''}${li(noLect,s=>`<li><a href="#${sid(s)}">${fdate(s.date)} · ${esc(s.t)}</a></li>`)}
-   <p class="note">Las lecturas clave, los casos, las invitaciones y las correcciones se mandan al Gmail de Pablo con asunto «Fisiología web: …» y entran en la actualización de los miércoles en la noche. Basta con la sesión (fecha o enlace del video) y el dato.</p></div>`;
+   <p class="note">No hay nada que llenar a mano: la revisión del sábado escribe el caso y las descripciones de YouTube a partir del correo de retroalimentación, y la actualización de los miércoles en la noche agrega videos, cifras y lecturas. Si algo queda mal, basta un correo al Gmail de Pablo con asunto «Fisiología web: …».</p></div>`;
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-share]');if(b){const s=S.find(x=>x.v.length&&x.v[0][0]===b.dataset.share);if(s)openMsg(shareMsg(s),'Mensaje con los videos y el enlace a la ficha de esta sesión.');return}
@@ -1361,15 +1363,18 @@ function ytList(){const t=iso(new Date());const cur=Object.values(PROG).flat().m
   return cur.concat(reu).filter(r=>r.date<=addDays(t,7)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10)}
 function ytOpts(){const L=ytList(),t=iso(new Date());const d=L.findIndex(r=>r.date<=t);return L.map((r,i)=>`<option value="${i}"${i===(d<0?0:d)?' selected':''}>${fdate(r.date)} · ${r.k==='r'?'INTERUCIP · ':''}${esc(r.t)}</option>`).join('')}
 function ytText(r,part){
-  const u=r.u||uniOf(r.n||''),pie=`\n\nCurso de Fisiología en UCIP\nSesiones abiertas los miércoles a las 2:05 p. m., hora de Colombia.\nPágina del curso: ${SITE_URL}`;
-  if(r.k==='r'){return `TÍTULO\n${r.t}. Reunión mensual INTERUCIP Colombia (${r.date}).\n\nDESCRIPCIÓN\nINTERUCIP Colombia | Reunión mensual\n\nTema: ${r.t}\n\nEl ${r.org} presentó una nueva sesión de INTERUCIP Colombia, un espacio académico de actualización, reflexión y discusión crítica en cuidado intensivo pediátrico.\n\n[Escriba aquí, en dos o tres frases, de qué trató la reunión.]\n\nExpositor(a):\nDr(a). ${r.n}\n${r.rol||''}\n${r.u||''}${pie}`}
-  const who=`Conferencista:\nDr(a). ${r.n||'[nombre]'}\nResidente de Cuidado Intensivo Pediátrico${u?', '+u:''}`;
-  if(part===1)return `TÍTULO\n${r.t} (1 de 2). Curso Fisiología UCIP (${r.date}).\n\nDESCRIPCIÓN\nCurso de Fisiología en UCIP\nTema: ${r.t}\n\nEn esta sesión del Curso de Fisiología en UCIP se revisa [escriba aquí, en dos o tres frases, de qué trató la clase].\n\n${who}\n\nMódulo: ${r.m}${pie}`;
+  const D=DESC[r.date]||{},u=r.u||uniOf(r.n||''),tl=r.t.charAt(0).toLowerCase()+r.t.slice(1),pie=`\n\nCurso de Fisiología en UCIP\nSesiones abiertas los miércoles a las 2:05 p. m., hora de Colombia.\nPágina del curso: ${SITE_URL}`;
+  if(r.k==='r'){const txt=D.reu||`En esta reunión se abordó ${tl} desde la fisiología y la práctica del cuidado intensivo pediátrico: los mecanismos que lo explican, cómo se reconoce y se monitoriza en la UCIP y qué dice hoy la evidencia sobre su manejo, con la discusión entre los programas participantes.`;
+    return `TÍTULO\n${r.t}. Reunión mensual INTERUCIP Colombia (${r.date}).\n\nDESCRIPCIÓN\nINTERUCIP Colombia | Reunión mensual\n\nTema: ${r.t}\n\nEl ${r.org} presentó una nueva sesión de INTERUCIP Colombia, un espacio académico de actualización, reflexión y discusión crítica en cuidado intensivo pediátrico.\n\n${txt}\n\nExpositor(a):\nDr(a). ${r.n}${r.rol?'\n'+r.rol:''}${r.u?'\n'+r.u:''}${pie}`}
+  const who=`Conferencista:\nDr(a). ${r.n||'Fellow del curso'}\nResidente de Cuidado Intensivo Pediátrico${u?', '+u:''}`;
+  if(part===1){const nf=/bio[eé]tica|paliativ|investigaci|educaci|comunicaci|inteligencia/i.test(r.m||''),txt=D.clase||(nf?`En esta sesión del Curso de Fisiología en UCIP se revisa ${tl} en el cuidado intensivo pediátrico: el marco conceptual, la evidencia disponible, la fisiología que conviene entender en la cabecera del paciente y cómo se aplica en la práctica diaria de la UCIP con el niño y su familia.`:null)||`En esta sesión del Curso de Fisiología en UCIP se revisan las bases fisiológicas de ${tl} en el niño críticamente enfermo: los mecanismos que explican lo que se observa en la cabecera del paciente, cómo se reconocen y se monitorizan en la UCIP, y cómo esa fisiología orienta las decisiones terapéuticas.`;
+    return `TÍTULO\n${r.t} (1 de 2). Curso Fisiología UCIP (${r.date}).\n\nDESCRIPCIÓN\nCurso de Fisiología en UCIP\nTema: ${r.t}\n\n${txt}\n\n${who}\n\nMódulo: ${r.m}${pie}`}
   const c=caseOn(r.date);
-  return `TÍTULO\n${r.t} (2 de 2). Curso Fisiología UCIP (${r.date}).\n\nDESCRIPCIÓN\nCurso de Fisiología en UCIP | Taller clínico\nTema: ${r.t}\n\n${c?'Caso del taller\n\n'+c.c:'[Pegue aquí el caso del taller o resúmalo en dos frases, y las preguntas para la discusión.]'}\n\n${who}${pie}`;
+  const txt=D.taller||`En este taller del Curso de Fisiología en UCIP se analiza un caso clínico sobre ${tl} para aplicar a la cabecera del paciente la fisiología revisada en la clase.`;
+  return `TÍTULO\n${r.t} (2 de 2). Curso Fisiología UCIP (${r.date}).\n\nDESCRIPCIÓN\nCurso de Fisiología en UCIP | Taller clínico\nTema: ${r.t}\n\n${txt}${(c&&c.c)||D.caso?'\n\nCaso del taller\n\n'+((c&&c.c)||D.caso):''}\n\n${who}${pie}`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(!b)return;const r=ytList()[+$('ytSel').value];if(!r)return;
-  openMsg(ytText(r,+b.dataset.yt),'Copie el título y la descripción por separado en YouTube. Complete lo que está entre corchetes.')});
+  openMsg(ytText(r,+b.dataset.yt),'Copie el título y la descripción por separado en YouTube.')});
 
 function hitos(){
   const C=S.filter(isCurso);const first=[...S].sort((a,b)=>a.date.localeCompare(b.date))[0];
