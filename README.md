@@ -15,7 +15,8 @@ Todo está en la raíz del repositorio. Cloudflare Pages publica la raíz en cad
 - `gases.json`: gases reales anonimizados para el lector de gases.
 - `analitica.json`: resumen de la analítica exportada de YouTube Studio.
 - `banner.jpg`, `logo.png`, `logo64.png`.
-- Herramientas: `extract.js` (se pega en el navegador sobre la pestaña Videos del canal) y `process.py` (convierte la descarga en `sessions.json`).
+- `canal.json.gz`: copia completa de los datos del canal (videos, descripciones, listas). Fuente de `sessions.json`.
+- Herramientas: `extract.js` (se pega en el navegador integrado sobre cualquier página de youtube.com), `canal.py` (recibe lo que devuelve el navegador y actualiza `canal.json.gz`) y `process.py` (convierte `canal.json.gz` en `sessions.json`).
 
 ## Datos que se editan a mano dentro de `index.html`
 
@@ -26,7 +27,13 @@ Todo está en la raíz del repositorio. Cloudflare Pages publica la raíz en cad
 
 ## Flujo semanal
 
-1. Traer los videos nuevos del canal (extract.js + process.py) y actualizar `sessions.json`.
+1. Traer los videos del canal y actualizar `sessions.json`:
+   - En el navegador integrado, abrir https://www.youtube.com/@CursodefisiologiaenUCIP/videos (no importa si el panel está oculto: no se lee la página, solo se hacen consultas).
+   - Pegar `extract.js`; luego `window.__canal(IDS)` con IDS = salida de `python3 -I canal.py ids`.
+   - Consultar `window.__estado` cada 20 a 30 s hasta `listo: true` (unos 2 minutos). Si `error` no está vacío, repetir.
+   - Pedir `window.__b64`. El resultado es grande y la sesión lo guarda en un archivo; correr `python3 -I canal.py importar <ese archivo>`.
+     No se usa la carpeta Descargas. canal.py no reemplaza la copia si la extracción viene incompleta.
+   - `python3 -I process.py canal.json.gz` y `python3 -I canal.py nuevas` para listar las sesiones nuevas.
 2. Leer en el Gmail de Pablo los mensajes con asunto que empiece por "Fisiología web:" y aplicar lo verificable:
    casos del taller (a `casos.json`), lecturas clave (a `lecturas.json`), invitaciones de reuniones (a `PROG_REU`),
    cambios de programación (a `PROG`), correcciones de nombres o afiliaciones (a `invitados.json` o al diccionario CANON de `process.py`).

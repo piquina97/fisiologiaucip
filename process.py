@@ -2,7 +2,8 @@ import json, re, unicodedata, collections
 
 import sys, os
 _src = sys.argv[1] if len(sys.argv) > 1 else 'raw.json'
-_d = json.load(open(_src))
+import gzip
+_d = json.load(gzip.open(_src, 'rt', encoding='utf-8') if _src.endswith('.gz') else open(_src, encoding='utf-8'))
 if isinstance(_d, dict) and 'videos' in _d:
     raw = _d['videos']; pl = {k: (v.split() if isinstance(v, str) else v) for k, v in _d['playlists'].items()}
 else:
