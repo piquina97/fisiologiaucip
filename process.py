@@ -21,7 +21,7 @@ STOP = {'Res', 'Residente', 'Residentes', 'Cuidado', 'Curso', 'Universidad', 'In
         'Ponente', 'Con', 'Facilitadores', 'Posición', 'Invitados', 'Invitada', 'Invitado', 'Tema', 'Nuevo', 'Taller'}
 
 pats = [
-    re.compile(r"(?:Dra?\.|[Dd]octora?|[Pp]rofesora?|Prof\.)\s+(" + N + ")"),
+    re.compile(r"(?:Dr\(a\)\.|Dra?\.|[Dd]octora?|[Pp]rofesora?|Prof\.)\s+(" + N + ")"),
     re.compile(r"(?:A cargo de|a cargo de|Expositora?:|Ponente:|Conferencista:|Con:)\s*(?:Dra?\.\s*|[Dd]octora?\s+)?(" + N + ")"),
     re.compile(r"(?:Hoy|hoy|tarde de hoy|noche de hoy|día de hoy)[,]?\s+(?:el\s+|la\s+)?(" + N + r")\s*,?\s+(?:[Rr]esidente|fellow)"),
     re.compile(r"(?:presentación de|charla de|presentada por|por)\s+(" + N + r")\s*,\s*(?:[Rr]esidente|fellow)"),
