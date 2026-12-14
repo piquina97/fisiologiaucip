@@ -1044,6 +1044,51 @@ const PROG={2026:[
  ['2026-11-25','Bioética y cuidado paliativo','Adecuación del esfuerzo terapéutico','Eliana Matorel Bello'],
  ['2026-12-02','Bioética y cuidado paliativo','Extubación paliativa','Cristian Ramírez Cruz'],
  ['2026-12-09','Bioética y cuidado paliativo','Malas noticias en Cuidado Intensivo Pediátrico','Nathalia Cuellar Zapata']
+].map(([date,m,t,n])=>({date,m,t,n,prog:true})),
+ 2027:[
+ ['2027-02-03','Gases y ácido-base','Oxígeno: transporte y oxigenación','José Esteban Estrada Pedrozo'],
+ ['2027-02-10','Gases y ácido-base','CO2: transporte y difusión','Esperanza María Mayorca Sanabria'],
+ ['2027-02-17','Gases y ácido-base','Equilibrio ácido-base: teoría clásica','Ana Paulina Pamplona Sierra'],
+ ['2027-02-24','Gases y ácido-base','Equilibrio ácido-base: teoría de Stewart','Natalia Chacón Hernández'],
+ ['2027-03-03','Gases y ácido-base','Perfusión y metabolismo: del aire a la célula','Delfín Supelano Gallego'],
+ ['2027-03-10','Gases y ácido-base','Fisiología de gran altitud','Kelly Janeth Bolaños Ortega'],
+ ['2027-03-17','Líquidos y electrolitos','Agua, edema y glicocálix','Cristian Ramírez Cruz'],
+ ['2027-03-31','Líquidos y electrolitos','Disnatremias: hiponatremia e hipernatremia','Eliana Matorel Bello'],
+ ['2027-04-07','Líquidos y electrolitos','Homeostasis del potasio','Sara Torres Ayala'],
+ ['2027-04-14','Líquidos y electrolitos','Calcio, fósforo y magnesio','Lina María Nieto Cubides'],
+ ['2027-04-21','Líquidos y electrolitos','Cloro y albúmina','Gerson Rodríguez'],
+ ['2027-04-28','Líquidos y electrolitos','Sobrecarga hídrica y desreanimación','María Paula Hernández'],
+ ['2027-05-05','Renal','Glomérulo y perfusión renal','Ángela María Aristizábal Echeverry'],
+ ['2027-05-12','Renal','Túbulo renal y diuréticos','Delfín Supelano Gallego'],
+ ['2027-05-19','Renal','Lesión renal aguda','Natalia Chacón Hernández'],
+ ['2027-05-26','Renal','Terapias de soporte renal sanguíneas','Kelly Janeth Bolaños Ortega'],
+ ['2027-06-02','Renal','Diálisis peritoneal aguda','Ana María Ortiz'],
+ ['2027-06-09','Hematología','Principios de coagulación y fibrinólisis','Esperanza María Mayorca Sanabria'],
+ ['2027-06-16','Hematología','Monitorización de la coagulación','Pedro José Baquero Marín'],
+ ['2027-06-23','Hematología','Estados protrombóticos','Nathalia Cuellar Zapata'],
+ ['2027-06-30','Hematología','Trastornos hemorrágicos','Sara Torres Ayala'],
+ ['2027-07-07','Hematología','Microangiopatías trombóticas','Rafael Camacho'],
+ ['2027-07-14','Hematología','Enfermedad de células falciformes','María Paula Hernández'],
+ ['2027-07-21','Hematología','Terapia transfusional','Ferney David Chavarría'],
+ ['2027-07-28','Neurocrítico','Autorregulación cerebral','Cristian Ramírez Cruz'],
+ ['2027-08-04','Neurocrítico','Neuromonitoría multimodal','Yuly Cañaveral'],
+ ['2027-08-11','Neurocrítico','Hipertensión intracraneana y edema cerebral','Gerson Rodríguez'],
+ ['2027-08-18','Neurocrítico','Estado epiléptico','Paola Mora'],
+ ['2027-08-25','Neurocrítico','Enfermedad neuromuscular en UCIP','José Esteban Estrada Pedrozo'],
+ ['2027-09-01','Neurocrítico','Muerte encefálica','Dilia Pinzón'],
+ ['2027-09-08','Farmacología y toxicología','Principios farmacocinéticos del paciente crítico',''],
+ ['2027-09-15','Farmacología y toxicología','PK-PD de antibióticos',''],
+ ['2027-09-22','Farmacología y toxicología','Vasoactivos e inotrópicos',''],
+ ['2027-09-29','Farmacología y toxicología','Sedoanalgesia',''],
+ ['2027-10-06','Farmacología y toxicología','Delirium y síndrome de abstinencia',''],
+ ['2027-10-13','Farmacología y toxicología','Farmacocinética en falla renal y hepática, nefrotoxicidad y hepatotoxicidad',''],
+ ['2027-10-20','Farmacología y toxicología','Farmacología en terapias extracorpóreas',''],
+ ['2027-10-27','Farmacología y toxicología','Terapias biológicas en UCIP',''],
+ ['2027-11-03','Farmacología y toxicología','Toxíndromes I: colinérgico, anticolinérgico y simpaticomimético',''],
+ ['2027-11-10','Farmacología y toxicología','Toxíndromes II: opioide, sedante-hipnótico y metabólico',''],
+ ['2027-11-17','Oncología','Síndrome de lisis tumoral',''],
+ ['2027-11-24','Oncología','Toxicidad de la quimioterapia',''],
+ ['2027-12-01','Oncología','Trasplante de progenitores hematopoyéticos','']
 ].map(([date,m,t,n])=>({date,m,t,n,prog:true}))};
 const recorded=d=>S.some(s=>isCurso(s)&&s.date===d);
 const schedule=y=>PROG[y]||plan(y);
@@ -1097,8 +1142,9 @@ function gcal(date,title,raw){
 }
 function nextSession(){
   const today=iso(new Date());
-  const p=pendingProg(new Date().getFullYear())[0];if(p)return p;
   for(const y of [new Date().getFullYear(),new Date().getFullYear()+1,new Date().getFullYear()+2]){
+    const p=pendingProg(y).find(r=>r.t);if(p)return p;
+    if(PROG[y])continue;
     const n=plan(y).find(r=>r.date>=today&&r.t&&!S.some(s=>isCurso(s)&&s.date===r.date));
     if(n&&y>2026)return n;
   }
@@ -1109,7 +1155,7 @@ function liveNow(n){
   const [H,M]=HORA_INICIO.split(':').map(Number),[H2,M2]=HORA_FIN.split(':').map(Number);
   return d===n.date&&m>=H*60+M-15&&m<=H2*60+M2;
 }
-const UNI_EXTRA=[['Cristian Ramírez Cruz','Universidad de La Sabana']];
+const UNI_EXTRA=[['Cristian Ramírez Cruz','Universidad de La Sabana'],['Ferney David Chavarría','Universidad CES'],['Paola Mora','Universidad CES'],['Yuly Cañaveral','Universidad El Bosque'],['Ana María Ortiz','Universidad Nacional de Colombia'],['Rafael Camacho','Universidad Nacional de Colombia'],['Dilia Pinzón','Universidad de La Sabana'],['María Paula Hernández','Universidad ICESI']];
 function uniOf(name){const s=[...S].reverse().find(x=>x.u&&x.n.some(n=>nameMatch(n,name)));if(s)return s.u;const e=UNI_EXTRA.find(x=>nameMatch(x[0],name));return e?e[1]:''}
 const NSTOP=new Set(['de','del','la','las','los','y']);
 const ntok=n=>norm(n).replace(/[^a-z ]/g,' ').split(/\s+/).filter(w=>w&&!NSTOP.has(w));
@@ -1124,7 +1170,7 @@ const caseOn=d=>CASOS.find(c=>c.date===d);
 const addDays=(d,k)=>iso(new Date(Date.parse(d+'T12:00:00Z')+k*864e5));
 const wd=d=>['dom','lun','mar','mié','jue','vie','sáb'][new Date(d+'T12:00:00Z').getUTCDay()];
 function relList(L){return L.length?L.map(s=>`<a href="#${sid(s)}">${esc(s.t)} <span class="af">· ${s.y}${s.cs||s.tl?' · con taller':''}${lectOf(s).length?' · con lectura':''}</span></a>`).join(''):'<p class="note">No hay sesiones grabadas sobre un tema parecido.</p>'}
-function upcoming(n,k){const y=+n.date.slice(0,4);const L=(PROG[y]?PROG[y]:plan(y)).filter(r=>r.t&&r.date>n.date&&!recorded(r.date));const M=L.length<k?plan(y+1).filter(r=>r.t):[];return L.concat(M).slice(0,k)}
+function upcoming(n,k){const y=+n.date.slice(0,4);const L=(PROG[y]?PROG[y]:plan(y)).filter(r=>r.t&&r.date>n.date&&!recorded(r.date));const M=L.length<k?schedule(y+1).filter(r=>r.t):[];return L.concat(M).slice(0,k)}
 const ini=n=>{const t=ntok(n);return ((t[0]||'?')[0]+((t.length>=4?t[2]:t[1])||'')[0]||'').toUpperCase()};
 const ICAL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>';
 const IVID='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg>';
@@ -1206,7 +1252,7 @@ function cal(y){
   const row=(d,body,cls)=>`<li class="crow${cls?' '+cls:''}">${dd(d)}<div class="cb">${body}</div></li>`;
   const acts=r=>`<a href="${gcal(r.date,r.t)}" target="_blank" rel="noopener">Calendario</a><button type="button" class="linkbtn" data-rem="${r.date}">Recordatorio</button>`;
   $('r-cal').textContent='Calendario '+y;
-  if(y>2026){
+  if(y>2026&&!PROG[y]){
     const L=plan(y);const nT=L.filter(r=>r.t).length;
     $('calSub').textContent=`Programación propuesta para ${y}. Fechas, temas y ponentes se confirman con la coordinación. Cada sesión trae su botón de calendario y el recordatorio para el chat.`;
     ol.innerHTML=L.map(r=>r.off?row(r.date,`<div class="ct">Sin sesión: ${esc(r.off)}</div>`,'off'):r.reserva?row(r.date,`<div class="ct">Semana de reserva para reprogramar</div>`,'off'):
@@ -1214,12 +1260,14 @@ function cal(y){
     $('calNote').textContent=`Propuesta armada con los temas del último ciclo ${y%2?'impar (2025)':'par (2024 y 2026)'} y los ajustes aprobados tras la encuesta de 2026: ${nT} sesiones, del primer miércoles de febrero al segundo de diciembre, sin Semana Santa ni festivos.`;
     return;
   }
-  const L=S.filter(s=>isCurso(s)&&s.y===y).map(s=>({date:s.date,s})).concat((PROG[y]||[]).filter(r=>!recorded(r.date)).map(r=>({date:r.date,r}))).sort((a,b)=>a.date.localeCompare(b.date));
-  const P=L.filter(x=>x.r).length;
-  $('calSub').textContent=P?`Programación de ${y}: lo dictado, con su grabación, y lo que falta. Cada sesión pendiente trae su botón de calendario y el recordatorio para el chat.`:`Sesiones dictadas en ${y}, con su grabación.`;
-  ol.innerHTML=L.map(({s,r})=>s?row(s.date,`${mchip(s.m)}<div class="ct">${esc(s.t)}</div><div class="cm"><span>${s.n.map(esc).join(' y ')}</span><a href="#${sid(s)}">Ver</a><button type="button" class="linkbtn" data-rec="${s.v[0][0]}">Mensaje con grabación</button></div>`,s.date<today?'done':''):
-    row(r.date,`${mchip(r.m)}<div class="ct">${esc(r.t)}</div><div class="cm"><span>${esc(r.n)}</span>${r.date<today?'<span class="prop">Grabación por publicar</span>':acts(r)}</div>`,r.date===(nextSession()||{}).date?'next':'')).join('');
-  $('calNote').textContent=P?'Las sesiones sin video vienen de la programación enviada por la coordinación; las demás, del canal.':'';
+  const PR=PROG[y]||[],ini=PR.length?PR[0].date:'',fin=PR.length?PR[PR.length-1].date:'';
+  const OFF=y>2026&&PR.length?plan(y).filter(r=>r.off&&r.date>ini&&r.date<fin&&!PR.some(x=>x.date===r.date)).map(r=>({date:r.date,o:r})):[];
+  const L=S.filter(s=>isCurso(s)&&s.y===y).map(s=>({date:s.date,s})).concat(PR.filter(r=>!recorded(r.date)).map(r=>({date:r.date,r}))).concat(OFF).sort((a,b)=>a.date.localeCompare(b.date));
+  const P=L.filter(x=>x.r).length,dict=L.some(x=>x.s),sinP=PR.filter(r=>!r.n&&!recorded(r.date)).length;
+  $('calSub').textContent=P&&!dict?`Programación de ${y} enviada por la coordinación. Cada sesión trae su botón de calendario y el recordatorio para el chat.`:P?`Programación de ${y}: lo dictado, con su grabación, y lo que falta. Cada sesión pendiente trae su botón de calendario y el recordatorio para el chat.`:`Sesiones dictadas en ${y}, con su grabación.`;
+  ol.innerHTML=L.map(({s,r,o})=>o?row(o.date,`<div class="ct">Sin sesión: ${esc(o.off)}</div>`,'off'):s?row(s.date,`${mchip(s.m)}<div class="ct">${esc(s.t)}</div><div class="cm"><span>${s.n.map(esc).join(' y ')}</span><a href="#${sid(s)}">Ver</a><button type="button" class="linkbtn" data-rec="${s.v[0][0]}">Mensaje con grabación</button></div>`,s.date<today?'done':''):
+    row(r.date,`${mchip(r.m)}<div class="ct">${esc(r.t)}</div><div class="cm">${r.n?`<span>${esc(r.n)}</span>`:'<span class="prop">Ponente por asignar</span>'}${r.date<today?'<span class="prop">Grabación por publicar</span>':acts(r)}</div>`,r.date===(nextSession()||{}).date?'next':'')).join('');
+  $('calNote').textContent=P&&!dict?`${P} sesiones, del ${fdate(ini)} al ${fdate(fin)}, sin Semana Santa.${sinP?` ${sinP} aún con ponente por asignar.`:''}`:P?'Las sesiones sin video vienen de la programación enviada por la coordinación; las demás, del canal.':'';
 }
 
 /* ---------- compartir, mi turno, coordinación ---------- */
