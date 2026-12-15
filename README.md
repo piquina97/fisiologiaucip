@@ -14,7 +14,7 @@ Todo está en la raíz del repositorio. Cloudflare Pages publica la raíz en cad
 - `lecturas.json`: lectura clave por sesión. Clave: id del video o fecha (AAAA-MM-DD). Valor: lista de `{ref, url, por}`.
 - `gases.json`: gases reales anonimizados para el lector de gases.
 - `analitica.json`: resumen de la analítica exportada de YouTube Studio.
-- `banner.jpg`, `logo.png`, `logo64.png`.
+- `banner.jpg` y `banner.webp` (computador, recorte del banner del canal), `banner-movil.jpg` y `banner-movil.webp` (celular), `logo.png`, `logo64.png`.
 - `canal.json.gz`: copia completa de los datos del canal (videos, descripciones, listas). Fuente de `sessions.json`.
 - Herramientas: `extract.js` (se pega en el navegador integrado sobre cualquier página de youtube.com), `canal.py` (recibe lo que devuelve el navegador y actualiza `canal.json.gz`) y `process.py` (convierte `canal.json.gz` en `sessions.json`).
 

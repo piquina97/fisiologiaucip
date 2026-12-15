@@ -428,6 +428,7 @@ header.mon .monbar{flex-wrap:nowrap}
 @media (max-width:380px){header.mon .monbar{flex-wrap:wrap}}
 
 .hero-ban{display:none}
+.hero-ban picture{display:block}
 header.mon:not(.compact) .hero-ban{display:block;max-width:1600px;margin:6px auto 0;position:relative}
 .hero-ban img{display:block;width:100%;height:auto;max-height:540px;object-fit:cover;object-position:center top;
  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 70%,transparent);
@@ -481,7 +482,7 @@ header.mon .monbar .bed{display:inline-flex;align-items:center;gap:10px}
 
 /* páginas internas: el banner recortado como en el canal */
 @media (min-width:721px){header.mon.compact .hero-ban{display:block;max-width:1600px;margin:6px auto 0}
- header.mon.compact .hero-ban img{height:clamp(150px,15vw,230px);max-height:none;object-fit:cover;object-position:center 6%}
+ header.mon.compact .hero-ban img{height:clamp(150px,15vw,230px);max-height:none;object-fit:cover;object-position:center 19%}
  header.mon.compact .pulse,header.mon.compact .hero{display:none}
  header.mon.compact .wrap2{margin-top:-30px;position:relative}}
 @media (max-width:720px){.segs{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}.segs a{flex:1 0 auto;padding:10px 6px;font-size:14.5px}}
@@ -493,7 +494,7 @@ header.mon .monbar .bed{display:inline-flex;align-items:center;gap:10px}
   <div class="wrap">
     <div class="monbar"><span class="bed"><img class="mlogo" src="logo.png" width="34" height="34" alt="">UCIP · Curso de fisiología</span><span class="onair">Miércoles 2:05 p. m. · Colombia</span></div>
   </div>
-  <div class="hero-ban"><img src="banner.jpg" width="1600" height="587" alt="Curso de Fisiología en UCIP: fisiología aplicada al paciente crítico pediátrico"></div>
+  <div class="hero-ban"><picture><source media="(max-width:720px)" type="image/webp" srcset="banner-movil.webp"><source media="(max-width:720px)" srcset="banner-movil.jpg"><source type="image/webp" srcset="banner.webp"><img src="banner.jpg" width="2560" height="940" alt="Curso de fisiología en UCIP: fisiología aplicada al paciente crítico pediátrico"></picture></div>
   <div class="wrap wrap2">
     <svg class="pulse" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26H330l10-4 10 4h22l14-22 16 34 12-12h300l10-4 10 4h22l14-22 16 34 12-12H1000"/></svg>
     <div class="hero">
