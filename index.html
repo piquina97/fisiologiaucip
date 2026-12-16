@@ -1093,9 +1093,10 @@ const PROG={2026:[
 ].map(([date,m,t,n])=>({date,m,t,n,prog:true}))};
 const recorded=d=>S.some(s=>isCurso(s)&&s.date===d);
 const schedule=y=>PROG[y]||plan(y);
-const pendingProg=y=>(PROG[y]||[]).filter(r=>r.date>=iso(new Date())&&!recorded(r.date));
+const pendingProg=y=>(PROG[y]||[]).filter(r=>r.date>=hoyCO()&&!recorded(r.date));
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(Date.UTC(y,mo-1,da))}
 const iso=d=>d.toISOString().slice(0,10);
+const hoyCO=()=>iso(new Date(Date.now()-5*3600e3)); // fecha de hoy en Colombia (UTC-5), no en UTC
 function plan(y){
   const holyWed=new Date(easter(y).getTime()-4*864e5);
   const fixed={[`${y}-01-01`]:'Festivo',[`${y}-05-01`]:'Festivo',[`${y}-07-20`]:'Festivo',[`${y}-08-07`]:'Festivo',[`${y}-12-08`]:'Festivo'};
@@ -1117,7 +1118,7 @@ const PROG_REU=[
  {date:'2026-11-26',h:'19:00',h2:'20:30',s:'interucip',t:'Microbiota y enfermedad crítica',n:'Kelly Janeth Bolaños Ortega',u:'Universidad ICESI',rol:'Fellow de Cuidado Intensivo Pediátrico',org:'Programa de Cuidado Intensivo Pediátrico de la Universidad ICESI',zoom:'https://renata.zoom.us/j/88554077542'},
  {date:'2026-12-15',h:'19:30',h2:'21:00',s:'interucip',t:'Cuando el dengue no cede: cómo desenmascarar la HLH antes del fallo multiorgánico',n:'Andrés Felipe Núñez Arboleda',u:'Universidad El Bosque',rol:'Residente de Cuidado Intensivo Pediátrico',org:'Programa de Cuidado Intensivo Pediátrico de la Universidad El Bosque',zoom:'https://renata.zoom.us/j/88554077542'}
 ];
-const nextReu=()=>{const t=iso(new Date());return PROG_REU.filter(r=>r.date>=t&&!S.some(s=>!isCurso(s)&&s.date===r.date)).sort((a,b)=>a.date.localeCompare(b.date))[0]||null};
+const nextReu=()=>{const t=hoyCO();return PROG_REU.filter(r=>r.date>=t&&!S.some(s=>!isCurso(s)&&s.date===r.date)).sort((a,b)=>a.date.localeCompare(b.date))[0]||null};
 const hTxt=hm=>{const [H,M]=hm.split(':').map(Number);return `${H>12?H-12:H}:${String(M).padStart(2,'0')} ${H>=12?'p. m.':'a. m.'}`};
 function gcalAt(date,title,h1,h2,zoom){const dd=date.replace(/-/g,'');const t=hm=>{const [H,M]=hm.split(':').map(Number);const d=new Date(Date.UTC(+date.slice(0,4),+date.slice(5,7)-1,+date.slice(8),H+5,M));return d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'};
   const p=new URLSearchParams({action:'TEMPLATE',text:title,dates:t(h1)+'/'+t(h2),details:zoom?'Zoom: '+zoom:'',location:zoom||'Zoom'});return 'https://calendar.google.com/calendar/render?'+p.toString()}
@@ -1142,7 +1143,7 @@ function gcal(date,title,raw){
   return 'https://calendar.google.com/calendar/render?'+p.toString();
 }
 function nextSession(){
-  const today=iso(new Date());
+  const today=hoyCO();
   for(const y of [new Date().getFullYear(),new Date().getFullYear()+1,new Date().getFullYear()+2]){
     const p=pendingProg(y).find(r=>r.t);if(p)return p;
     if(PROG[y])continue;
@@ -1249,7 +1250,7 @@ const MCOL={'Gases y ácido-base':'teal','Líquidos y electrolitos':'blue','Rena
 const mchip=m=>`<span class="mchip mc-${MCOL[m]||'gray'}">${esc(MODNAME[m]||m)}</span>`;
 const dd=d=>{const [y,m,x]=d.split('-');return `<div class="cd"><b>${+x}</b><span>${MESES[+m-1].toUpperCase()}</span></div>`};
 function cal(y){
-  const ol=$('cal'),today=iso(new Date());
+  const ol=$('cal'),today=hoyCO();
   const row=(d,body,cls)=>`<li class="crow${cls?' '+cls:''}">${dd(d)}<div class="cb">${body}</div></li>`;
   const acts=r=>`<a href="${gcal(r.date,r.t)}" target="_blank" rel="noopener">Calendario</a><button type="button" class="linkbtn" data-rem="${r.date}">Recordatorio</button>`;
   $('r-cal').textContent='Calendario '+y;
@@ -1295,7 +1296,7 @@ function turno(me){
   const box=$('turno');const names=turnoNames();
   const form=`<form class="row"><label for="tuName" class="note" style="margin:0">Tu nombre</label><input id="tuName" list="tuList" value="${esc(me)}" placeholder="Escribe tu nombre y apellido" autocomplete="off"><datalist id="tuList">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><button class="btn" type="submit">Ver mi turno</button>${me?'<button type="button" class="linkbtn" data-tu-reset="1">Cambiar</button>':''}</form>`;
   if(!me){box.innerHTML=`<p style="margin-top:0">Escribe tu nombre una vez: la página lo recuerda en este navegador y te muestra la fecha de tu sesión, cuándo enviar la presentación y qué se ha hecho antes sobre tu tema.</p>${form}`;return}
-  const today=iso(new Date());const {prog,past}=myRows(me);
+  const today=hoyCO();const {prog,past}=myRows(me);
   const next=prog.find(r=>r.date>=today&&!recorded(r.date));
   let out='';
   if(next){
@@ -1312,7 +1313,7 @@ function turno(me){
   box.innerHTML=form+out;
 }
 function coord(){
-  const today=iso(new Date()),n=nextSession();const C=S.filter(isCurso);
+  const today=hoyCO(),n=nextSession();const C=S.filter(isCurso);
   const last=[...C].sort((a,b)=>b.date.localeCompare(a.date))[0];
   const pend=Object.values(PROG).flat().filter(r=>r.date<today&&!recorded(r.date));
   const noUni=C.filter(s=>!s.u&&s.r==='Fellow');
@@ -1393,7 +1394,7 @@ function canal(){
 /* ---------- hora local, miniaturas, módulos ---------- */
 function localHM(date,hm){try{const [H,M]=hm.split(':').map(Number);const d=new Date(Date.UTC(+date.slice(0,4),+date.slice(5,7)-1,+date.slice(8,10),H+5,M));
   if(d.getTimezoneOffset()===300)return '';const t=d.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s*a\.?\s*m\.?/i,' a. m.').replace(/\s*p\.?\s*m\.?/i,' p. m.');return t}catch(e){return ''}}
-function fillLocal(){const n=nextSession();document.querySelectorAll('.lt-local').forEach(s=>{const t=localHM(s.dataset.d||(n?n.date:iso(new Date())),s.dataset.hm);s.textContent=t?` (${t} en su hora local)`:''})}
+function fillLocal(){const n=nextSession();document.querySelectorAll('.lt-local').forEach(s=>{const t=localHM(s.dataset.d||(n?n.date:hoyCO()),s.dataset.hm);s.textContent=t?` (${t} en su hora local)`:''})}
 const THUMBS=!/claude/i.test(location.hostname)&&location.protocol.startsWith('http');
 const thumb=s=>THUMBS&&s.v&&s.v.length?`<a class="thumb" href="https://www.youtube.com/watch?v=${s.v[0][0]}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img loading="eager" decoding="async" src="https://i.ytimg.com/vi/${s.v[0][0]}/mqdefault.jpg" alt="" onload="const c=this.closest('.card');if(c)c.classList.add('hasthumb')" onerror="this.closest('.thumb').remove()"></a>`:'';
 function aboutSetup(){const hide=v=>{$('about').hidden=v;$('aboutBack').hidden=!v};hide(lsGet('ucip-about')==='0');
@@ -1409,9 +1410,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('.ftog');if(!b)re
 
 /* ---------- textos para YouTube ---------- */
 const SITE_URL='https://fisiologiaucip.pages.dev';
-function ytList(){const t=iso(new Date());const cur=Object.values(PROG).flat().map(r=>({...r,k:'c'}));const reu=PROG_REU.map(r=>({...r,k:'r'}));
+function ytList(){const t=hoyCO();const cur=Object.values(PROG).flat().map(r=>({...r,k:'c'}));const reu=PROG_REU.map(r=>({...r,k:'r'}));
   return cur.concat(reu).filter(r=>r.date<=addDays(t,7)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10)}
-function ytOpts(){const L=ytList(),t=iso(new Date());const d=L.findIndex(r=>r.date<=t);return L.map((r,i)=>`<option value="${i}"${i===(d<0?0:d)?' selected':''}>${fdate(r.date)} · ${r.k==='r'?'INTERUCIP · ':''}${esc(r.t)}</option>`).join('')}
+function ytOpts(){const L=ytList(),t=hoyCO();const d=L.findIndex(r=>r.date<=t);return L.map((r,i)=>`<option value="${i}"${i===(d<0?0:d)?' selected':''}>${fdate(r.date)} · ${r.k==='r'?'INTERUCIP · ':''}${esc(r.t)}</option>`).join('')}
 function ytText(r,part){
   const D=DESC[r.date]||{},u=r.u||uniOf(r.n||''),tl=r.t.charAt(0).toLowerCase()+r.t.slice(1),pie=`\n\nCurso de Fisiología en UCIP\nSesiones abiertas los miércoles a las 2:05 p. m., hora de Colombia.\nPágina del curso: ${SITE_URL}`;
   if(r.k==='r'){const txt=D.reu||`En esta reunión se abordó ${tl} desde la fisiología y la práctica del cuidado intensivo pediátrico: los mecanismos que lo explican, cómo se reconoce y se monitoriza en la UCIP y qué dice hoy la evidencia sobre su manejo, con la discusión entre los programas participantes.`;
