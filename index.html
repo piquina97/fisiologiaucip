@@ -1115,7 +1115,7 @@ function plan(y){
 // Próximas reuniones mensuales anunciadas (fecha, hora de Bogotá, tema, expositor, programa organizador)
 const PROG_REU=[
  {date:'2026-11-26',h:'19:00',h2:'20:30',s:'interucip',t:'Microbiota y enfermedad crítica',n:'Kelly Janeth Bolaños Ortega',u:'Universidad ICESI',rol:'Fellow de Cuidado Intensivo Pediátrico',org:'Programa de Cuidado Intensivo Pediátrico de la Universidad ICESI',zoom:'https://renata.zoom.us/j/88554077542'},
- {date:'2026-12-15',h:'19:00',h2:'20:30',s:'interucip',t:'Cuando el dengue no cede: cómo desenmascarar la HLH antes del fallo multiorgánico',n:'Andrés Felipe Núñez Arboleda',u:'Universidad El Bosque',rol:'Residente de Cuidado Intensivo Pediátrico',org:'Programa de Cuidado Intensivo Pediátrico de la Universidad El Bosque',zoom:'https://renata.zoom.us/j/88554077542'}
+ {date:'2026-12-15',h:'19:30',h2:'21:00',s:'interucip',t:'Cuando el dengue no cede: cómo desenmascarar la HLH antes del fallo multiorgánico',n:'Andrés Felipe Núñez Arboleda',u:'Universidad El Bosque',rol:'Residente de Cuidado Intensivo Pediátrico',org:'Programa de Cuidado Intensivo Pediátrico de la Universidad El Bosque',zoom:'https://renata.zoom.us/j/88554077542'}
 ];
 const nextReu=()=>{const t=iso(new Date());return PROG_REU.filter(r=>r.date>=t&&!S.some(s=>!isCurso(s)&&s.date===r.date)).sort((a,b)=>a.date.localeCompare(b.date))[0]||null};
 const hTxt=hm=>{const [H,M]=hm.split(':').map(Number);return `${H>12?H-12:H}:${String(M).padStart(2,'0')} ${H>=12?'p. m.':'a. m.'}`};
