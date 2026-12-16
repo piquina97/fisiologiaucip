@@ -83,6 +83,7 @@ def role(d):
     return ''
 
 MANUAL = {
+    'eo7UoLxYD_Y': ['Andrés Felipe Núñez Arboleda'],  # 2026-12-15 INTERUCIP; los invitados van en invitados.json
     '3pKbRLgaG70': ['Cristian Ramírez Cruz'], 'aZiQh-gQK8U': ['Cristian Ramírez Cruz'],  # 2026-12-02, ponente según PROG
     'b-eVEMWAXaE': ['Lina María Nieto Cubides'],
     '7lCsjozOUK8': ['Lina María Nieto Cubides'],
