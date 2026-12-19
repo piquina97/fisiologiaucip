@@ -487,6 +487,19 @@ header.mon .monbar .bed{display:inline-flex;align-items:center;gap:10px}
  header.mon.compact .wrap2{margin-top:-30px;position:relative}}
 @media (max-width:720px){.segs{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}.segs a{flex:1 0 auto;padding:10px 6px;font-size:14.5px}}
 .vctl,.vout{min-width:0}.vctl select{max-width:100%}#rFil{max-width:230px}
+/* buscador visible */
+.qbox{margin:22px 0 14px}
+.qlab{display:block;font-family:var(--cond);font-weight:700;font-size:clamp(22px,2.6vw,27px);line-height:1.1;margin:0 0 10px;color:var(--title,var(--ink))}
+.qwrap{position:relative;min-width:0}
+.qico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--accent);pointer-events:none}
+.qbox input.q[type=search]{font-size:17px;padding:13px 16px 13px 46px;border:2px solid var(--accent);border-radius:999px;background:var(--surface);box-shadow:0 2px 8px rgba(18,80,122,.10)}
+.qbox input.q[type=search]:focus{outline:3px solid var(--accent-soft);outline-offset:1px}
+.qbox .controls{align-items:center;margin-bottom:6px}
+.qbox select{align-self:stretch}
+.qex{margin:4px 0 0 6px;font-size:14px;color:var(--muted)}
+section.qon .qhide{display:none!important}
+@media (max-width:760px){.controls .qwrap{grid-column:1/-1}}
+@media (max-width:720px){.controls .qwrap{grid-column:auto}.qbox{margin-top:16px}}
 </style>
 </head>
 <body>
@@ -517,24 +530,28 @@ header.mon .monbar .bed{display:inline-flex;align-items:center;gap:10px}
 <main class="wrap">
   <nav class="segs" id="segs" aria-label="Dentro de esta sección" hidden></nav>
   <section id="v-biblioteca">
-    <div class="about" id="about"><button type="button" class="linkbtn about-x" id="aboutX">Ocultar</button>
+    <div class="qbox">
+    <label class="qlab" for="bq">Buscar en las clases del curso</label>
+    <div class="controls">
+      <div class="qwrap"><svg class="qico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input class="q" type="search" id="bq" placeholder="Tema, ponente, universidad o año" enterkeyhint="search"></div><button type="button" class="btn alt ftog" aria-expanded="false">Filtrar</button>
+      <select id="bmod" aria-label="Módulo"></select>
+      <select id="byear_f" aria-label="Año"></select>
+      <select id="buni" aria-label="Universidad"></select>
+    </div>
+    <p class="qex">Ejemplos: <a href="#biblioteca" data-q="stewart">stewart</a>, <a href="#biblioteca" data-q="vafo">vafo</a>, <a href="#biblioteca" data-q="potasio 2025">potasio 2025</a>, <a href="#biblioteca" data-q="rosario choque">rosario choque</a>.</p>
+    </div>
+    <div class="about qhide" id="about"><button type="button" class="linkbtn about-x" id="aboutX">Ocultar</button>
       <div><h2 style="margin-top:0">Sobre el curso</h2>
       <p>Una clase abierta y gratuita de fisiología del niño en estado crítico, todos los miércoles a las 2:05 p. m., hora de Colombia<span class="lt-local" data-hm="14:05"></span>, por Zoom. Desde 2020 la preparan los fellows de cuidado intensivo pediátrico de seis universidades colombianas con sus profesores, y cada sesión queda grabada en YouTube. Empezó en 2008 con el programa de la Universidad Nacional y desde la pandemia es virtual y compartido entre universidades.</p>
       <p class="unis">Universidad Nacional de Colombia · Universidad del Rosario · Universidad de La Sabana · Universidad El Bosque · Universidad CES · Universidad ICESI</p></div>
       <ul class="how"><li><b>Clase</b>Unos 40 minutos: un fellow explica el tema desde la fisiología.</li><li><b>Taller</b>Un caso clínico que se resuelve en vivo entre fellows y profesores.</li><li><b>Grabación</b>Las dos partes quedan en el canal y en esta página, ordenadas por tema.</li></ul>
       <p class="about-act"><a class="btn alt" href="#historia">La historia del curso</a><a class="btn alt" href="#calendario">Ver el calendario</a><a class="btn alt" href="https://www.youtube.com/@CursodefisiologiaenUCIP?sub_confirmation=1" target="_blank" rel="noopener">Suscribirme al canal</a></p>
     </div>
-    <p class="about-back" id="aboutBack" hidden><button type="button" class="linkbtn">¿Qué es este curso?</button></p>
-    <h2 class="sh2">Explorar por tema</h2>
-    <div class="mods" id="modGrid"></div>
+    <p class="about-back qhide" id="aboutBack" hidden><button type="button" class="linkbtn">¿Qué es este curso?</button></p>
+    <h2 class="sh2 qhide">Explorar por tema</h2>
+    <div class="mods qhide" id="modGrid"></div>
     <h2 id="b-lista">Curso de los miércoles</h2>
-    <p class="sub">Cada sesión tiene dos partes: la clase del fellow y el taller. Busca por tema, ponente, universidad o año. Ejemplos: <a href="#biblioteca" data-q="stewart">stewart</a>, <a href="#biblioteca" data-q="vafo">vafo</a>, <a href="#biblioteca" data-q="potasio 2025">potasio 2025</a>, <a href="#biblioteca" data-q="rosario choque">rosario choque</a>.</p>
-    <div class="controls">
-      <input class="q" type="search" id="bq" placeholder="Buscar tema, ponente, universidad, año…" aria-label="Buscar en el curso"><button type="button" class="btn alt ftog" aria-expanded="false">Filtrar</button>
-      <select id="bmod" aria-label="Módulo"></select>
-      <select id="byear_f" aria-label="Año"></select>
-      <select id="buni" aria-label="Universidad"></select>
-    </div>
+    <p class="sub">Cada sesión tiene dos partes: la clase del fellow y el taller. El buscador de arriba encuentra por tema, ponente, universidad o año.</p>
     <div class="controls2">
       <label class="chk"><input type="checkbox" id="btal"> Solo con taller publicado</label>
       <label class="chk">Ordenar <select id="bsort" style="width:auto;padding:4px 8px"><option value="new">Más recientes</option><option value="views">Más vistas</option><option value="old">Más antiguas</option></select></label>
@@ -559,13 +576,16 @@ header.mon .monbar .bed{display:inline-flex;align-items:center;gap:10px}
 
   <section id="v-reuniones" hidden>
     <h2>Reuniones mensuales</h2>
-    <p class="sub">Espacios distintos al curso, con su propia historia: la reunión mensual INTERUCIP Colombia, que empezó entre los tres programas iniciales de Bogotá y organiza cada mes un programa distinto, y las reuniones InterUCIPs de Antioquia, que fueron el escenario de Medellín hasta que se fusionaron con la reunión nacional (2025). Por lo general presenta un fellow y luego se discute el tema; a veces la charla la da un docente o un invitado.</p>
+    <div class="qbox">
+    <label class="qlab" for="rq">Buscar en las reuniones</label>
     <div class="controls">
-      <input class="q" type="search" id="rq" placeholder="Buscar tema, ponente, año…" aria-label="Buscar en reuniones"><button type="button" class="btn alt ftog" aria-expanded="false">Filtrar</button>
+      <div class="qwrap"><svg class="qico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input class="q" type="search" id="rq" placeholder="Tema, ponente o año" enterkeyhint="search"></div><button type="button" class="btn alt ftog" aria-expanded="false">Filtrar</button>
       <select id="rmod" aria-label="Tema" hidden></select>
       <select id="ryear_f" aria-label="Año"></select>
       <select id="runi" aria-label="Universidad"></select>
     </div>
+    </div>
+    <p class="sub qhide">Espacios distintos al curso, con su propia historia: la reunión mensual INTERUCIP Colombia, que empezó entre los tres programas iniciales de Bogotá y organiza cada mes un programa distinto, y las reuniones InterUCIPs de Antioquia, que fueron el escenario de Medellín hasta que se fusionaron con la reunión nacional (2025). Por lo general presenta un fellow y luego se discute el tema; a veces la charla la da un docente o un invitado.</p>
     <div class="controls2">
       <div class="chips" id="rser" role="group" aria-label="Reunión"></div>
       <label class="chk">Ordenar <select id="rsort" style="width:auto;padding:4px 8px"><option value="new">Más recientes</option><option value="views">Más vistas</option><option value="old">Más antiguas</option></select></label>
@@ -855,6 +875,7 @@ const DOC_TITLE=document.title;
 const SER={curso:'Curso de los miércoles',interucip:'INTERUCIP Colombia',interucips:'InterUCIPs Antioquia',externas:'Charlas de profesores'};
 const FELLOW_UNIS=['Universidad de La Sabana','Universidad Nacional de Colombia','Universidad El Bosque','Universidad CES','Universidad del Rosario','Universidad ICESI'];
 const MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 let S=[];
 const $=id=>document.getElementById(id);
 const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -890,7 +911,7 @@ Promise.all([fetch('sessions.json').then(r=>r.json()),fetch('casos.json').then(r
     const views=s.v.reduce((a,x)=>a+pviews(x[2]),0);
     const cs=isCurso(s)?casos.find(c=>c.date===s.date&&(!c.k||norm(s.t).includes(c.k))):null;
     if(cs)cs.used=true;
-    return {...s,r,views,cs,inv,idx:norm([s.t+syn,s.n.join(' '),inv.join(' '),s.u,s.m,s.y,SER[s.s],s.d,s.tl,cs&&cs.c].join(' '))};
+    return {...s,r,views,cs,inv,idx:norm([s.t+syn,s.n.join(' '),inv.join(' '),s.u,s.m,s.y,fdate(s.date),MESL[+s.date.slice(5,7)-1],SER[s.s],s.d,s.tl,cs&&cs.c].join(' '))};
   });
   // casos originales sin video en el canal (todavía o nunca)
   TX=casos.filter(c=>!c.used).map(c=>({date:c.date,y:+c.date.slice(0,4),m:c.m,t:c.t,cs:c,v:[],n:[],s:'curso',orphan:true}));
@@ -938,6 +959,7 @@ function makeList(p,base,opt){
     F=pool.filter(s=>(!m||s.m===m)&&(!y||String(s.y)===y)&&(!u||s.u===u)&&(!t||s.tl)&&(!ser.length||ser.includes(s.s))&&toks.every(k=>s.idx.includes(k)));
     const so=el('sort').value;
     F.sort((a,b)=>so==='views'?b.views-a.views:so==='old'?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
+    el('q').closest('section').classList.toggle('qon',toks.length>0);
     shown=30;render();
   }
   function render(){
