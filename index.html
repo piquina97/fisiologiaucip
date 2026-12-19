@@ -963,6 +963,8 @@ function makeList(p,base,opt){
     F=pool.filter(s=>(!m||s.m===m)&&(!y||String(s.y)===y)&&(!u||s.u===u)&&(!t||s.tl)&&(!ser.length||ser.includes(s.s))&&toks.every(k=>s.idx.includes(k)));
     const so=el('sort').value;
     F.sort((a,b)=>so==='views'?b.views-a.views:so==='old'?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
+    // con texto en el buscador, primero las sesiones cuyo título trae todas las palabras
+    if(toks.length){const inT=s=>{const t=norm(s.t);return toks.every(k=>t.includes(k))};F=F.filter(inT).concat(F.filter(s=>!inT(s)))}
     el('q').closest('section').classList.toggle('qon',toks.length>0);
     shown=30;render();
   }
