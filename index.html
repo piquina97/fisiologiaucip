@@ -1614,7 +1614,7 @@ function gRender(){
 const nav=(...b)=>`<div class="gnav">${b.filter(Boolean).join('')}</div>`;
 const bt=(act,txt,alt,dis)=>`<button type="button" class="btn${alt?' alt':''}" data-act="${act}"${dis?' disabled':''}>${txt}</button>`;
 const opt=(grp,val,t,d,on)=>`<button type="button" class="pcard gopt" data-act="${grp}" data-val="${val}" aria-pressed="${on}"><span class="n">${t}</span>${d?`<span class="d">${d}</span>`:''}</button>`;
-const pbSel=()=>`<div class="pbbox"><label class="chk">Presión barométrica <input data-f="pb" type="number" step="any" inputmode="decimal" value="${W.pb??''}" style="width:90px;padding:4px 8px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)"> mmHg</label> <span class="chips">${PBP.map(([v,n])=>`<button type="button" class="chip" data-act="pb" data-val="${v}" aria-pressed="${W.pb===v}">${n} ${v}</button>`).join('')}</span><p class="note">La del lugar donde se tomó (el analizador suele informarla). Cambia la presión inspirada de oxígeno y por eso la PAO2. Los rangos normales no cambian con la altura: lo que cambia es lo habitual. En Bogotá lo habitual (pH cerca de 7,42, pCO2 cerca de 32, HCO3 cerca de 21) es una alcalosis respiratoria crónica compensada, no la normalidad.<span id="pbName" hidden></span></p></div>`;
+const pbSel=()=>`<div class="pbbox"><label class="chk">Presión barométrica <input data-f="pb" type="text" inputmode="decimal" value="${W.pb??''}" style="width:90px;padding:4px 8px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)"> mmHg</label> <span class="chips">${PBP.map(([v,n])=>`<button type="button" class="chip" data-act="pb" data-val="${v}" aria-pressed="${W.pb===v}">${n} ${v}</button>`).join('')}</span><p class="note">La del lugar donde se tomó (el analizador suele informarla). Cambia la presión inspirada de oxígeno y por eso la PAO2. Los rangos normales no cambian con la altura: lo que cambia es lo habitual. En Bogotá lo habitual (pH cerca de 7,42, pCO2 cerca de 32, HCO3 cerca de 21) es una alcalosis respiratoria crónica compensada, no la normalidad.<span id="pbName" hidden></span></p></div>`;
 
 /* paso 1 */
 function gS1(){
@@ -1628,7 +1628,7 @@ function gS1(){
 /* paso 2 */
 const tagO=k=>`<span class="orig o-${ORIG[k]==='calculado'?'calc':ORIG[k]==='anotado'?'anot':'med'}">${ORIG[k]}</span>`;
 function gS2(){
-  const inp=(id,k,l,v,ph)=>`<label>${l} ${tagO(k)}<input data-f="${id}" type="number" step="any" inputmode="decimal" value="${v??''}"${ph?` placeholder="${ph}"`:''}></label>`;
+  const inp=(id,k,l,v,ph)=>`<label>${l} ${tagO(k)}<input data-f="${id}" type="text" inputmode="decimal" value="${v??''}"${ph?` placeholder="${ph}"`:''}></label>`;
   const both=W.A&&W.V;
   let rep;
   if(W.edit){
@@ -1913,7 +1913,7 @@ const CALC={
 let cVals={};
 function cRender(){
   const k=$('calcSel').querySelector('[aria-pressed="true"]').dataset.calc,C=CALC[k];
-  $('cForm').innerHTML=C.f.map(([id,l,d])=>`<label>${l}<input id="c_${id}" type="number" step="any" inputmode="decimal" value="${cVals[id]!=null?cVals[id]:d}"></label>`).join('');
+  $('cForm').innerHTML=C.f.map(([id,l,d])=>`<label>${l}<input id="c_${id}" type="text" inputmode="decimal" value="${cVals[id]!=null?cVals[id]:d}"></label>`).join('');
   $('cNote').textContent=C.note;
   $('cForm').querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{cVals[i.id.slice(2)]=i.value;cCalc(k)}));
   cCalc(k);
